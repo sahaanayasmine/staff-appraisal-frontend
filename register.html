@@ -289,7 +289,7 @@ input:focus {
   const MAX_SIZE = 2 * 1024 * 1024;
   const ALLOWED_TYPES = ['image/png', 'image/jpeg'];
   const ALLOWED_EXT = /\.(png|jpe?g)$/i;
-  const API_BASE = 'http://127.0.0.1:5000';
+  const API_BASE = 'https://staff-appraisal-backend.onrender.com';
   const inviteToken = new URLSearchParams(window.location.search).get('token') || '';
 
   const $ = id => document.getElementById(id);
@@ -299,6 +299,16 @@ input:focus {
     clear: $('clear'), name: $('fileName'), msg: $('msg')
   };
   let signature = null;
+
+  const toTitleCase = str => str
+    .trim()
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .map(word => word
+      .split('-')
+      .map(part => (part ? part[0].toUpperCase() + part.slice(1).toLowerCase() : ''))
+      .join('-'))
+    .join(' ');
 
   const setMsg = (text, type = 'error') => {
     el.msg.textContent = text;
@@ -342,6 +352,10 @@ input:focus {
     setMsg('');
   };
 
+  el.fullName.addEventListener('blur', () => {
+    el.fullName.value = toTitleCase(el.fullName.value);
+  });
+
   el.toggle.addEventListener('click', () => {
     const show = el.pass.type === 'password';
     el.pass.type = show ? 'text' : 'password';
@@ -359,6 +373,7 @@ input:focus {
 
   el.form.addEventListener('submit', async e => {
     e.preventDefault();
+    el.fullName.value = toTitleCase(el.fullName.value);
     if (!inviteToken) return setMsg('Missing invitation token. Please use your invitation link.');
     if (!el.fullName.value.trim()) return setMsg('Full name is required.'), el.fullName.focus();
     if (!el.user.value.trim()) return setMsg('Username is required.'), el.user.focus();
