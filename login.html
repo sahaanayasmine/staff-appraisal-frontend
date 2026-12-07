@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In · College Staff Appraisal System</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="card" id="card" data-view="roles">
+    <header class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+      </span>
+      <h1>College Staff Appraisal System</h1>
+    </header>
+
+    <section class="view" data-for="roles">
+      <p class="sub">Select your role to continue</p>
+      <div class="roles">
+        <button class="role" data-role="Staff">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Staff</span>
+        </button>
+        <button class="role" data-role="HOD">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>HOD</span>
+        </button>
+        <button class="role" data-role="Managing Director">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+          <span>Managing Director (MD)</span>
+        </button>
+        <button class="role" data-role="Principal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          <span>Principal</span>
+        </button>
+        <button class="role" data-role="Chairman">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Chairman</span>
+        </button>
+      </div>
+      <button class="link admin-link" data-role="Admin">System Administrator Login</button>
+    </section>
+
+    <section class="view" data-for="login">
+      <div class="bar">
+        <button class="link" type="button" data-go="roles">&larr; Change Role</button>
+        <span class="badge" data-badge></span>
+      </div>
+      <form id="loginForm" novalidate>
+        <label>
+          <span data-id-label>Username</span>
+          <input id="identifier" name="identifier" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <div class="pw">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" id="toggle" aria-label="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m2 2 20 20"/></svg>
+            </button>
+          </div>
+        </label>
+        <button class="link forgot" type="button" data-go="reset">Forgot Password?</button>
+        <p class="msg" id="msg" role="status"></p>
+        <button class="primary" type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <section class="view" data-for="reset">
+      <div class="bar">
+        <button class="link" type="button" data-go="login">&larr; Back to Sign In</button>
+        <span class="badge" data-badge></span>
+      </div>
+      <form id="resetForm">
+        <p class="sub left">Enter your <span data-id-label-lower>username</span> and we'll send reset instructions.</p>
+        <label>
+          <span data-id-label>Username</span>
+          <input id="resetId" name="identifier" required>
+        </label>
+        <p class="msg" id="resetMsg" role="status"></p>
+        <button class="primary" type="submit">Send Reset Link</button>
+      </form>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

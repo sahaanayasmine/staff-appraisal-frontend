@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Staff Appraisal</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script>
+  const auth = JSON.parse(sessionStorage.getItem('auth') || 'null');
+  if (!auth || auth.role !== 'Admin') location.replace('login.html');
+</script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SA</div>
+      <div><strong>Staff Appraisal</strong><small>Management System</small></div>
+    </div>
+    <p class="nav-label">ADMIN MENU</p>
+    <nav class="nav">
+      <a class="nav-link active" href="#overview" data-section="overview"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span> Dashboard</a>
+      <a class="nav-link" href="#users" data-section="users"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> User Management</a>
+      <a class="nav-link" href="#user-details" data-section="user-details"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> User Details</a>
+      <a class="nav-link" href="#departments" data-section="departments"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span> Department Management</a>
+    </nav>
+    <a id="logout" class="logout-link" href="login.html"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span> Logout</a>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="mobile-brand">Staff Appraisal</div>
+      <div class="topbar-spacer"></div>
+      <div class="admin-chip"><div class="admin-avatar">A</div><div><strong>Administrator</strong><small>System Admin</small></div></div>
+    </header>
+
+    <section id="overview" class="page-section">
+      <div class="page-heading">
+        <div><p class="eyebrow">OVERVIEW</p><h1>Admin Dashboard</h1><p class="subheading">Manage invitations, user accounts and departments.</p></div>
+        <button class="btn btn-primary" id="quickInviteBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add New User</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><p>Total Users</p><h2 id="totalUsers">0</h2></div></article>
+        <article class="stat-card"><div class="stat-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><p>Active Users</p><h2 id="activeUsers">0</h2></div></article>
+        <article class="stat-card"><div class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><div><p>Pending Invitations</p><h2 id="pendingUsers">0</h2></div></article>
+        <article class="stat-card"><div class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/></svg></div><div><p>Inactive Users</p><h2 id="inactiveUsers">0</h2></div></article>
+      </div>
+      <div class="content-card overview-card">
+        <div class="card-heading"><div><h2>Quick actions</h2><p>Manage the staff appraisal system.</p></div></div>
+        <div class="quick-actions">
+          <button class="quick-action" id="overviewInvite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><strong>Invite a user</strong><small>Send an account invitation by email</small></button>
+          <button class="quick-action" data-go="users"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong>Manage users</strong><small>Search, edit or deactivate accounts</small></button>
+          <button class="quick-action" data-go="departments"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><strong>Manage departments</strong><small>Add, rename or remove departments</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="users" class="page-section hidden">
+      <div class="page-heading">
+        <div><p class="eyebrow">ADMINISTRATION</p><h1>User Management</h1><p class="subheading">Invite and manage staff appraisal system users.</p></div>
+        <button class="btn btn-primary" id="addUserBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add New User</button>
+      </div>
+      <div class="content-card">
+        <div class="toolbar">
+          <input id="searchUsers" class="search-input" type="search" placeholder="Search by email...">
+          <select id="roleFilter" class="filter-select"><option value="">All Roles</option><option>Staff</option><option>HOD</option><option>Principal</option><option>Chairman</option><option>Managing Director</option></select>
+          <select id="statusFilter" class="filter-select"><option value="">All Statuses</option><option>Pending</option><option>Active</option><option>Inactive</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Email Address</th><th>Role</th><th>Department</th><th>Status</th><th>Invited / Joined</th><th>Actions</th></tr></thead>
+            <tbody id="usersTable"><tr><td colspan="6" class="empty-state">No users have been invited yet.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-note">User names and signatures are collected by the invited user during account registration.</p>
+      </div>
+    </section>
+
+    <section id="user-details" class="page-section hidden">
+      <div class="page-heading">
+        <div><p class="eyebrow">DIRECTORY</p><h1>User Details</h1><p class="subheading">Select a role to view registered full names, usernames, departments, roles and signatures.</p></div>
+      </div>
+      <div class="content-card">
+        <div class="toolbar">
+          <input id="searchUserDetails" class="search-input" type="search" placeholder="Search by name, username or email...">
+          <select id="detailsRoleFilter" class="filter-select">
+            <option value="">All Roles</option>
+            <option>Staff</option>
+            <option>HOD</option>
+            <option>Principal</option>
+            <option>Chairman</option>
+            <option>MD</option>
+            <option>Managing Director</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Full Name</th><th>Username</th><th>Department</th><th>Role</th><th>Signature</th></tr></thead>
+            <tbody id="userDetailsTable"><tr><td colspan="5" class="empty-state">No user details available yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments" class="page-section hidden">
+      <div class="page-heading">
+        <div><p class="eyebrow">ORGANIZATION</p><h1>Department Management</h1><p class="subheading">Maintain the departments available in user invitations.</p></div>
+        <button class="btn btn-primary" id="addDepartmentBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add Department</button>
+      </div>
+      <div class="content-card">
+        <div class="card-heading"><div><h2>Available Departments</h2><p>Departments appear in the invitation form for Staff and HOD roles.</p></div><span class="count-pill" id="departmentCount">0 departments</span></div>
+        <div id="departmentList" class="department-list"></div>
+        <div class="info-banner">Removing a department only removes it from future selections. Existing user records are not deleted or changed.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Invite / edit user modal -->
+<div class="modal-backdrop" id="userModal" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-header"><div><p class="eyebrow">USER ACCOUNT</p><h2 id="userModalTitle">Invite New User</h2><p class="modal-subtitle">Enter an email address and role to send a registration invitation.</p></div><button class="icon-close" data-close="userModal" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <form id="userForm">
+      <input type="hidden" id="editingUserId">
+      <label class="form-label" for="userEmail">Email Address <span>*</span></label>
+      <input class="form-control" type="email" id="userEmail" placeholder="name@example.com" required>
+      <label class="form-label" for="userRole">Select Role <span>*</span></label>
+      <select class="form-control" id="userRole" required>
+        <option value="">Choose a role</option><option>Staff</option><option>HOD</option><option>Principal</option><option>Chairman</option><option>MD</option>
+      </select>
+      <div id="departmentField" class="conditional-field hidden">
+        <label class="form-label" for="userDepartment">Select Department <span>*</span></label>
+        <select class="form-control" id="userDepartment"></select>
+        <div id="otherDepartmentWrap" class="other-department hidden">
+          <label class="form-label" for="otherDepartment">Enter Department Name <span>*</span></label>
+          <input class="form-control" id="otherDepartment" type="text" placeholder="Type department name">
+        </div>
+      </div>
+      <p class="helper-text">The invited person will enter their full name, username, password and digital signature on the registration page. No faculty name is required here.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-light" data-close="userModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveUserBtn">Send Invitation</button></div>
+    </form>
+    <div class="invite-result hidden" id="inviteResult">
+      <div class="success-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h3 id="inviteResultTitle">Invitation created</h3>
+      <p id="inviteResultText">Invitation saved.</p>
+      <label class="form-label" for="invitationLink">Invitation link</label>
+      <div class="copy-row"><input class="form-control" id="invitationLink" readonly><button class="btn btn-primary" id="copyInviteBtn" type="button">Copy</button></div>
+      <button class="btn btn-light full-width" id="doneInviteBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Department modal -->
+<div class="modal-backdrop" id="departmentModal" aria-hidden="true">
+  <div class="modal modal-small">
+    <div class="modal-header"><div><p class="eyebrow">DEPARTMENT SETTINGS</p><h2 id="departmentModalTitle">Add Department</h2></div><button class="icon-close" data-close="departmentModal" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <form id="departmentForm">
+      <input type="hidden" id="editingDepartment">
+      <label class="form-label" for="departmentName">Department Name <span>*</span></label>
+      <input class="form-control" id="departmentName" required placeholder="Enter department name">
+      <div class="modal-actions"><button type="button" class="btn btn-light" data-close="departmentModal">Cancel</button><button type="submit" class="btn btn-primary">Save Department</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+
+let departments = [];
+let users = [];
+
+function makeInviteUrl(token) {
+  const base = location.href.split("#")[0].replace(/dashboard\.html?$/i, "");
+  return base + "register.html?token=" + encodeURIComponent(token);
+}
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message; toast.classList.add("show");
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+function openModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+}
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+}
+document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.close)));
+document.querySelectorAll(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(backdrop.id); }));
+
+function navigate(section) {
+  document.querySelectorAll(".page-section").forEach(el => el.classList.toggle("hidden", el.id !== section));
+  document.querySelectorAll(".nav-link").forEach(el => el.classList.toggle("active", el.dataset.section === section));
+  window.location.hash = section;
+}
+document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", e => { e.preventDefault(); navigate(link.dataset.section); }));
+document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.go)));
+if (["users", "user-details", "departments"].includes(location.hash.slice(1))) navigate(location.hash.slice(1));
+
+async function fetchDepartments() {
+  const res = await fetch(`${API_BASE}/api/departments`);
+  if (!res.ok) throw new Error("Failed to load departments");
+  departments = await res.json();
+}
+
+async function fetchUsers() {
+  const res = await fetch(`${API_BASE}/api/users`);
+  if (!res.ok) throw new Error("Failed to load users");
+  users = await res.json();
+}
+
+async function loadData() {
+  try {
+    await Promise.all([fetchDepartments(), fetchUsers()]);
+    renderAll();
+  } catch {
+    showToast("Could not connect to backend API.");
+  }
+}
+
+function populateDepartmentSelect(selected = "") {
+  const select = document.getElementById("userDepartment");
+  const deptNames = departments.map(d => d.name);
+  select.innerHTML = '<option value="">Choose a department</option>' +
+    deptNames.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("") +
+    '<option value="__other__">Other (enter manually)</option>';
+  select.value = deptNames.includes(selected) ? selected : (selected && !deptNames.includes(selected) ? "__other__" : "");
+  document.getElementById("otherDepartmentWrap").classList.toggle("hidden", select.value !== "__other__");
+  if (select.value === "__other__") document.getElementById("otherDepartment").value = selected;
+}
+function updateRoleFields() {
+  const needsDepartment = ["Staff", "HOD"].includes(document.getElementById("userRole").value);
+  document.getElementById("departmentField").classList.toggle("hidden", !needsDepartment);
+  document.getElementById("userDepartment").required = needsDepartment;
+  if (!needsDepartment) document.getElementById("otherDepartmentWrap").classList.add("hidden");
+}
+document.getElementById("userRole").addEventListener("change", updateRoleFields);
+document.getElementById("userDepartment").addEventListener("change", e => {
+  const isOther = e.target.value === "__other__";
+  document.getElementById("otherDepartmentWrap").classList.toggle("hidden", !isOther);
+  document.getElementById("otherDepartment").required = isOther;
+  if (isOther) document.getElementById("otherDepartment").focus();
+});
+
+function resetUserForm() {
+  document.getElementById("userForm").reset();
+  document.getElementById("editingUserId").value = "";
+  document.getElementById("userModalTitle").textContent = "Invite New User";
+  document.getElementById("saveUserBtn").textContent = "Send Invitation";
+  document.getElementById("userEmail").disabled = false;
+  document.getElementById("inviteResult").classList.add("hidden");
+  document.getElementById("userForm").classList.remove("hidden");
+  populateDepartmentSelect(); updateRoleFields();
+}
+function openUserModal(user = null) {
+  resetUserForm();
+  populateDepartmentSelect(user?.department || "");
+  if (user) {
+    document.getElementById("editingUserId").value = user.id;
+    document.getElementById("userEmail").value = user.email;
+    document.getElementById("userEmail").disabled = true;
+    document.getElementById("userRole").value = user.role;
+    updateRoleFields();
+    populateDepartmentSelect(user.department === "—" ? "" : user.department);
+    document.getElementById("userModalTitle").textContent = "Edit User";
+    document.getElementById("saveUserBtn").textContent = "Save Changes";
+  }
+  openModal("userModal");
+}
+["quickInviteBtn", "overviewInvite", "addUserBtn"].forEach(id => document.getElementById(id).addEventListener("click", () => openUserModal()));
+
+document.getElementById("userForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = document.getElementById("editingUserId").value;
+  const email = document.getElementById("userEmail").value.trim().toLowerCase();
+  const role = document.getElementById("userRole").value;
+  let department = "—";
+  if (["Staff", "HOD"].includes(role)) {
+    const selected = document.getElementById("userDepartment").value;
+    department = selected === "__other__" ? document.getElementById("otherDepartment").value.trim() : selected;
+    if (!department) { showToast("Please select or enter a department."); return; }
+  }
+
+  try {
+    if (id) {
+      const res = await fetch(`${API_BASE}/api/users/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role, department }),
+      });
+      const data = await res.json();
+      if (!res.ok) { showToast(data.error || "Could not update user."); return; }
+      await loadData();
+      closeModal("userModal");
+      showToast("User details updated.");
+      return;
+    }
+
+    const res = await fetch(`${API_BASE}/api/invitations`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, role, department }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showToast(data.error || "Could not create invitation."); return; }
+
+    const invitationLink = data.invite_url || makeInviteUrl(data.token);
+    await loadData();
+    document.getElementById("userForm").classList.add("hidden");
+    document.getElementById("inviteResult").classList.remove("hidden");
+    document.getElementById("invitationLink").value = invitationLink;
+    if (data.email_sent) {
+      document.getElementById("inviteResultTitle").textContent = "Invitation sent";
+      document.getElementById("inviteResultText").textContent = `An invitation email was sent to ${email}.`;
+      showToast("Invitation email sent.");
+    } else {
+      document.getElementById("inviteResultTitle").textContent = "Invitation created";
+      document.getElementById("inviteResultText").textContent = `Email could not be sent (${data.email_error || "SMTP error"}). You can copy the link below.`;
+      showToast("Invitation created, but email failed.");
+    }
+  } catch {
+    showToast("Could not reach the backend server.");
+  }
+});
+
+document.getElementById("copyInviteBtn").addEventListener("click", async () => {
+  const input = document.getElementById("invitationLink");
+  try { await navigator.clipboard.writeText(input.value); showToast("Invitation link copied."); }
+  catch { input.select(); document.execCommand("copy"); showToast("Invitation link copied."); }
+});
+document.getElementById("doneInviteBtn").addEventListener("click", () => { closeModal("userModal"); resetUserForm(); });
+
+function getSignatureUrl(user) {
+  const raw = user.signature_path || user.signature || "";
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const cleaned = String(raw).replace(/^\/+/, "");
+  return `${API_BASE}/${cleaned}`;
+}
+
+function renderUserDetails() {
+  const search = document.getElementById("searchUserDetails").value.trim().toLowerCase();
+  const selectedRole = document.getElementById("detailsRoleFilter").value;
+  const filtered = users.filter(user => {
+    const fullName = String(user.full_name || "").toLowerCase();
+    const username = String(user.username || "").toLowerCase();
+    const email = String(user.email || "").toLowerCase();
+    const matchesSearch = fullName.includes(search) || username.includes(search) || email.includes(search);
+    const matchesRole = !selectedRole || user.role === selectedRole;
+    return matchesSearch && matchesRole;
+  });
+  const body = document.getElementById("userDetailsTable");
+  if (!filtered.length) {
+    const emptyMsg = selectedRole
+      ? `No users found for role "${selectedRole}".`
+      : (users.length ? "No matching user details found." : "No user details available yet.");
+    body.innerHTML = `<tr><td colspan="5" class="empty-state">${escapeHTML(emptyMsg)}</td></tr>`;
+    return;
+  }
+  body.innerHTML = filtered.map(user => {
+    const sigUrl = getSignatureUrl(user);
+    const sigCell = sigUrl
+      ? `<img src="${escapeHTML(sigUrl)}" alt="Signature of ${escapeHTML(user.full_name || user.username || "user")}" style="max-height:44px;max-width:140px;object-fit:contain;border-radius:4px;" onerror="this.replaceWith(document.createTextNode('—'))">`
+      : "—";
+    return `
+      <tr>
+        <td><strong>${escapeHTML(user.full_name || "—")}</strong></td>
+        <td>${escapeHTML(user.username || "—")}</td>
+        <td>${escapeHTML(user.department || "—")}</td>
+        <td><span class="role-pill">${escapeHTML(user.role || "—")}</span></td>
+        <td>${sigCell}</td>
+      </tr>`;
+  }).join("");
+}
+
+function renderUsers() {
+  const search = document.getElementById("searchUsers").value.trim().toLowerCase();
+  const role = document.getElementById("roleFilter").value;
+  const status = document.getElementById("statusFilter").value;
+  const filtered = users.filter(user =>
+    user.email.toLowerCase().includes(search) &&
+    (!role || user.role === role) &&
+    (!status || user.status === status)
+  );
+  const body = document.getElementById("usersTable");
+  if (!filtered.length) {
+    body.innerHTML = `<tr><td colspan="6" class="empty-state">${users.length ? "No matching users found." : "No users have been invited yet."}</td></tr>`;
+    return;
+  }
+  body.innerHTML = filtered.map(user => `
+    <tr>
+      <td><strong>${escapeHTML(user.email)}</strong></td>
+      <td><span class="role-pill">${escapeHTML(user.role)}</span></td>
+      <td>${escapeHTML(user.department || "—")}</td>
+      <td><span class="status-pill ${user.status.toLowerCase()}">${escapeHTML(user.status)}</span></td>
+      <td>${user.created_at ? new Date(user.created_at).toLocaleDateString() : "—"}</td>
+      <td class="actions">
+        <button class="text-action" data-edit="${user.id}">Edit</button>
+        ${user.status === "Pending" && user.invite_token ? `<button class="text-action" data-copy="${user.id}">Copy link</button>` : ""}
+        ${user.status === "Inactive" ? `<button class="text-action" data-activate="${user.id}">Activate</button>` : `<button class="text-action" data-deactivate="${user.id}">Deactivate</button>`}
+        <button class="text-action danger" data-delete="${user.id}">Delete</button>
+      </td>
+    </tr>`).join("");
+  body.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => openUserModal(users.find(u => String(u.id) === btn.dataset.edit))));
+  body.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteUser(btn.dataset.delete)));
+  body.querySelectorAll("[data-deactivate]").forEach(btn => btn.addEventListener("click", () => setUserStatus(btn.dataset.deactivate, "Inactive")));
+  body.querySelectorAll("[data-activate]").forEach(btn => btn.addEventListener("click", () => setUserStatus(btn.dataset.activate, "Active")));
+  body.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", () => copyUserLink(btn.dataset.copy)));
+}
+async function copyUserLink(id) {
+  const user = users.find(item => String(item.id) === id);
+  if (!user || !user.invite_token) return;
+  const link = makeInviteUrl(user.invite_token);
+  try { await navigator.clipboard.writeText(link); showToast("Invitation link copied."); }
+  catch { showToast("Could not copy automatically."); }
+}
+async function deleteUser(id) {
+  if (!confirm("Delete this user/invitation?")) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/users/${encodeURIComponent(id)}`, { method: "DELETE" });
+    const data = await res.json();
+    if (!res.ok) { showToast(data.error || "Could not delete user."); return; }
+    await loadData();
+    showToast("User deleted.");
+  } catch {
+    showToast("Could not reach the backend server.");
+  }
+}
+async function setUserStatus(id, status) {
+  try {
+    const res = await fetch(`${API_BASE}/api/users/${encodeURIComponent(id)}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showToast(data.error || "Could not update status."); return; }
+    await loadData();
+    showToast("User status updated.");
+  } catch {
+    showToast("Could not reach the backend server.");
+  }
+}
+
+function renderDepartments() {
+  document.getElementById("departmentCount").textContent = `${departments.length} department${departments.length === 1 ? "" : "s"}`;
+  const list = document.getElementById("departmentList");
+  if (!departments.length) { list.innerHTML = '<p class="empty-state">No departments added. Use Add Department to create one.</p>'; return; }
+  list.innerHTML = departments.map(dept => `
+    <div class="department-row"><div class="department-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div><div class="department-name">${escapeHTML(dept.name)}</div>
+    <div class="department-actions"><button class="text-action" data-dept-edit="${dept.id}">Edit</button><button class="text-action danger" data-dept-delete="${dept.id}">Remove</button></div></div>`).join("");
+  list.querySelectorAll("[data-dept-edit]").forEach(btn => btn.addEventListener("click", () => openDepartmentModal(departments.find(d => String(d.id) === btn.dataset.deptEdit))));
+  list.querySelectorAll("[data-dept-delete]").forEach(btn => btn.addEventListener("click", () => removeDepartment(btn.dataset.deptDelete)));
+}
+function openDepartmentModal(dept = null) {
+  document.getElementById("departmentForm").reset();
+  document.getElementById("editingDepartment").value = dept ? String(dept.id) : "";
+  document.getElementById("departmentModalTitle").textContent = dept ? "Edit Department" : "Add Department";
+  if (dept) document.getElementById("departmentName").value = dept.name;
+  openModal("departmentModal");
+}
+document.getElementById("addDepartmentBtn").addEventListener("click", () => openDepartmentModal());
+document.getElementById("departmentForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("departmentName").value.trim();
+  const id = document.getElementById("editingDepartment").value;
+  if (!name) { showToast("Department name is required."); return; }
+
+  try {
+    const url = id ? `${API_BASE}/api/departments/${encodeURIComponent(id)}` : `${API_BASE}/api/departments`;
+    const method = id ? "PUT" : "POST";
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    const data = await res.json();
+    if (!res.ok) { showToast(data.error || "Could not save department."); return; }
+    await loadData();
+    closeModal("departmentModal");
+    showToast("Department list updated.");
+  } catch {
+    showToast("Could not reach the backend server.");
+  }
+});
+async function removeDepartment(id) {
+  const dept = departments.find(item => String(item.id) === String(id));
+  if (!dept) return;
+  const usedBy = users.filter(user => user.department === dept.name).length;
+  const warning = usedBy ? ` ${usedBy} existing user record(s) use this department. Their records will remain unchanged.` : "";
+  if (!confirm(`Remove "${dept.name}" from the department dropdown?${warning}`)) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/departments/${encodeURIComponent(id)}`, { method: "DELETE" });
+    const data = await res.json();
+    if (!res.ok) { showToast(data.error || "Could not remove department."); return; }
+    await loadData();
+    showToast("Department removed from future selections.");
+  } catch {
+    showToast("Could not reach the backend server.");
+  }
+}
+function renderStats() {
+  document.getElementById("totalUsers").textContent = users.length;
+  document.getElementById("activeUsers").textContent = users.filter(u => u.status === "Active").length;
+  document.getElementById("pendingUsers").textContent = users.filter(u => u.status === "Pending").length;
+  document.getElementById("inactiveUsers").textContent = users.filter(u => u.status === "Inactive").length;
+}
+function renderAll() { renderStats(); renderUsers(); renderUserDetails(); renderDepartments(); }
+["searchUsers", "roleFilter", "statusFilter"].forEach(id => document.getElementById(id).addEventListener("input", renderUsers));
+document.getElementById("searchUserDetails").addEventListener("input", renderUserDetails);
+document.getElementById("detailsRoleFilter").addEventListener("change", renderUserDetails);
+
+document.getElementById("logout").addEventListener("click", (e) => {
+  e.preventDefault();
+  sessionStorage.removeItem("auth");
+  location.href = "login.html";
+});
+
+loadData();
+</script>
+</body>
+</html>

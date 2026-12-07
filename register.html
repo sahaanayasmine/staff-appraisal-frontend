@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up</title>
+<style>
+:root {
+  --primary: #18181B;
+  --primary-alt: #3F3F46;
+  --primary-hover: #000000;
+  --navy: #09090B;
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --border: #E4E4E7;
+  --muted: #71717A;
+  --tint: #F4F4F5;
+  --danger: #DC2626;
+  --radius: 10px;
+  --ring: 0 0 0 3px rgba(24, 24, 27, .10);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 48px 100%,
+    var(--bg);
+  background-blend-mode: multiply;
+  color: var(--navy);
+  font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(250, 250, 250, 0) 0%, var(--bg) 75%);
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem 2rem 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 16px 40px -12px rgba(0, 0, 0, .12);
+  animation: enter .25s ease;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.brand { text-align: center; margin-bottom: 1.75rem; }
+.brand h1 { font-size: 1.15rem; font-weight: 650; letter-spacing: -.015em; }
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  margin-bottom: 1rem;
+  background: var(--primary);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+.logo svg, .icon {
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.logo svg { width: 24px; height: 24px; stroke: #fff; }
+
+.sub { text-align: center; color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+
+form { display: grid; gap: 1rem; }
+label, .label { display: grid; gap: .4rem; font-size: .825rem; font-weight: 600; color: var(--navy); }
+
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: .65rem .85rem;
+  font: inherit;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder { color: #A1A1AA; }
+input:hover { border-color: #D4D4D8; }
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+.pw { position: relative; }
+.pw input { padding-right: 2.8rem; }
+#toggle {
+  position: absolute; top: 50%; right: .4rem;
+  display: grid; place-items: center;
+  padding: .4rem;
+  color: var(--muted);
+  background: none; border: 0; border-radius: 6px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: color .15s, background .15s;
+}
+#toggle:hover { color: var(--navy); background: var(--tint); }
+#toggle:focus-visible { outline: none; box-shadow: var(--ring); }
+#toggle svg { width: 18px; height: 18px; }
+#toggle .slash { display: none; }
+#toggle.on .slash { display: block; }
+
+/* Signature upload */
+#sigFile { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.drop {
+  display: flex; align-items: center; gap: .875rem;
+  width: 100%;
+  padding: .65rem;
+  font: 550 .925rem inherit;
+  color: var(--navy);
+  text-align: left;
+  background: var(--surface);
+  border: 1px dashed #D4D4D8;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.drop .icon {
+  flex: none; box-sizing: content-box;
+  width: 20px; height: 20px; padding: .5rem;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.drop small { display: block; font-weight: 400; font-size: .775rem; color: var(--muted); }
+.drop:hover, .drop:focus-visible, .drop.drag {
+  border-style: solid;
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+  outline: none;
+}
+.drop:hover .icon, .drop:focus-visible .icon, .drop.drag .icon {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+}
+.drop.invalid { border-color: var(--danger); }
+
+.preview {
+  display: grid; place-items: center;
+  position: relative;
+  min-height: 120px;
+  padding: .75rem;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: .825rem; font-weight: 400;
+}
+.preview .empty { display: grid; justify-items: center; gap: .35rem; }
+.preview .empty .icon { width: 22px; height: 22px; }
+.preview img {
+  display: none;
+  max-width: 100%; max-height: 140px;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.preview.has-img img { display: block; }
+.preview.has-img .empty { display: none; }
+#clear {
+  display: none;
+  position: absolute; top: .4rem; right: .4rem;
+  place-items: center;
+  padding: .3rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.preview.has-img #clear { display: grid; }
+#clear:hover { color: var(--danger); border-color: var(--danger); }
+#clear:focus-visible { outline: none; box-shadow: var(--ring); }
+#clear svg { width: 14px; height: 14px; }
+.file-name { font-size: .775rem; font-weight: 400; color: var(--muted); word-break: break-all; }
+
+.primary {
+  margin-top: .25rem;
+  padding: .72rem;
+  font: 600 .925rem inherit;
+  color: #fff;
+  background: var(--primary);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .12);
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s;
+}
+.primary:hover { background: var(--primary-hover); }
+.primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+
+.msg { min-height: 1.2em; font-size: .825rem; color: var(--muted); }
+.msg.error { color: var(--danger); }
+.msg.ok { color: #15803D; }
+
+.foot { text-align: center; margin-top: 1.25rem; font-size: .85rem; color: var(--muted); }
+.link {
+  background: none; border: 0; padding: 0;
+  font: 550 .85rem inherit;
+  color: var(--navy);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .15s;
+}
+.link:hover { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 420px) {
+  body { padding: 1rem; }
+  .card { padding: 1.75rem 1.25rem 1.5rem; border-radius: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M15 19a6 6 0 0 0-12 0"/><circle cx="9" cy="8" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    </div>
+    <h1>Create your account</h1>
+    <p class="sub">Register to access the staff appraisal portal</p>
+  </div>
+
+  <form id="signupForm" novalidate>
+    <label>Full name
+      <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required>
+    </label>
+
+    <label>Username
+      <input type="text" id="username" placeholder="Choose a username" autocomplete="username" required>
+    </label>
+
+    <label>Password
+      <div class="pw">
+        <input type="password" id="password" placeholder="Create a password" autocomplete="new-password" required>
+        <button type="button" id="toggle" aria-label="Show password">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+        </button>
+      </div>
+    </label>
+
+    <div class="label">
+      Signature
+      <input type="file" id="sigFile" accept=".png,.jpg,.jpeg,image/png,image/jpeg" tabindex="-1">
+      <button type="button" class="drop" id="drop">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+        <span>Upload signature<small>PNG or JPG, up to 2MB</small></span>
+      </button>
+      <div class="preview" id="preview" aria-live="polite">
+        <div class="empty">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Signature preview</span>
+        </div>
+        <img id="previewImg" alt="Signature preview">
+        <button type="button" id="clear" aria-label="Remove signature">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <span class="file-name" id="fileName"></span>
+    </div>
+
+    <p class="msg" id="msg" role="alert"></p>
+    <button type="submit" class="primary">Sign up</button>
+  </form>
+
+  <p class="foot">Already have an account? <a href="login.html" class="link">Log in</a></p>
+</main>
+
+<script>
+(() => {
+  const MAX_SIZE = 2 * 1024 * 1024;
+  const ALLOWED_TYPES = ['image/png', 'image/jpeg'];
+  const ALLOWED_EXT = /\.(png|jpe?g)$/i;
+  const API_BASE = 'http://127.0.0.1:5000';
+  const inviteToken = new URLSearchParams(window.location.search).get('token') || '';
+
+  const $ = id => document.getElementById(id);
+  const el = {
+    form: $('signupForm'), fullName: $('fullName'), user: $('username'), pass: $('password'), toggle: $('toggle'),
+    file: $('sigFile'), drop: $('drop'), preview: $('preview'), img: $('previewImg'),
+    clear: $('clear'), name: $('fileName'), msg: $('msg')
+  };
+  let signature = null;
+
+  const setMsg = (text, type = 'error') => {
+    el.msg.textContent = text;
+    el.msg.className = 'msg' + (text ? ' ' + type : '');
+  };
+
+  const clearSignature = () => {
+    if (el.img.src.startsWith('blob:')) URL.revokeObjectURL(el.img.src);
+    signature = null;
+    el.file.value = '';
+    el.img.removeAttribute('src');
+    el.preview.classList.remove('has-img');
+    el.drop.classList.remove('invalid');
+    el.name.textContent = '';
+  };
+
+  const formatSize = b => b < 1024 * 1024 ? (b / 1024).toFixed(1) + ' KB' : (b / 1024 / 1024).toFixed(2) + ' MB';
+
+  const validateFile = f => {
+    if (!ALLOWED_TYPES.includes(f.type) || !ALLOWED_EXT.test(f.name))
+      return 'Invalid file type. Only .png, .jpg or .jpeg files are allowed.';
+    if (f.size > MAX_SIZE)
+      return `File is too large (${formatSize(f.size)}). Maximum size is 2MB.`;
+    return null;
+  };
+
+  const handleFile = f => {
+    if (!f) return;
+    const error = validateFile(f);
+    if (error) {
+      clearSignature();
+      el.drop.classList.add('invalid');
+      setMsg(error);
+      return;
+    }
+    clearSignature();
+    signature = f;
+    el.img.src = URL.createObjectURL(f);
+    el.preview.classList.add('has-img');
+    el.name.textContent = `${f.name} · ${formatSize(f.size)}`;
+    setMsg('');
+  };
+
+  el.toggle.addEventListener('click', () => {
+    const show = el.pass.type === 'password';
+    el.pass.type = show ? 'text' : 'password';
+    el.toggle.classList.toggle('on', show);
+    el.toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  el.drop.addEventListener('click', () => el.file.click());
+  el.file.addEventListener('change', () => handleFile(el.file.files[0]));
+  el.clear.addEventListener('click', () => { clearSignature(); setMsg(''); });
+
+  ['dragenter', 'dragover'].forEach(ev => el.drop.addEventListener(ev, e => { e.preventDefault(); el.drop.classList.add('drag'); }));
+  ['dragleave', 'drop'].forEach(ev => el.drop.addEventListener(ev, e => { e.preventDefault(); el.drop.classList.remove('drag'); }));
+  el.drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
+
+  el.form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!inviteToken) return setMsg('Missing invitation token. Please use your invitation link.');
+    if (!el.fullName.value.trim()) return setMsg('Full name is required.'), el.fullName.focus();
+    if (!el.user.value.trim()) return setMsg('Username is required.'), el.user.focus();
+    if (!el.pass.value) return setMsg('Password is required.'), el.pass.focus();
+    if (!signature) return setMsg('Please upload your signature.');
+
+    const data = new FormData();
+    data.append('token', inviteToken);
+    data.append('full_name', el.fullName.value.trim());
+    data.append('username', el.user.value.trim());
+    data.append('password', el.pass.value);
+    data.append('signature', signature);
+
+    setMsg('Creating your account…', 'ok');
+
+    try {
+      const res = await fetch(`${API_BASE}/api/register`, {
+        method: 'POST',
+        body: data,
+      });
+      const result = await res.json();
+
+      if (!res.ok) {
+        return setMsg(result.error || 'Registration failed.');
+      }
+
+      setMsg('Account registered! Redirecting to login…', 'ok');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1200);
+    } catch {
+      setMsg('Could not reach the backend server.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
