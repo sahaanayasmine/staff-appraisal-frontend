@@ -178,6 +178,92 @@
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
+  /* ---------- custom dropdowns (same look as the details page) ---------- */
+  let openDD = null;
+
+  function closeDD() {
+    if (!openDD) return;
+    openDD.pop.remove();
+    openDD.btn.classList.remove('is-open');
+    openDD.btn.setAttribute('aria-expanded', 'false');
+    openDD = null;
+  }
+
+  function syncDD(sel) {
+    const wrap = sel.parentElement;
+    if (!wrap || !wrap.classList.contains('dd-wrap')) return;
+    const btn = $('.dd-btn', wrap);
+    const txt = $('.dd-text', wrap);
+    const o = sel.options[Math.max(0, sel.selectedIndex)];
+    txt.textContent = o ? o.textContent : '';
+    txt.classList.toggle('is-placeholder', !sel.value);
+    btn.disabled = sel.disabled;
+  }
+
+  function openPop(sel, btn) {
+    if (openDD && openDD.btn === btn) { closeDD(); return; }
+    closeDD();
+    const pop = document.createElement('div');
+    pop.className = 'dd-pop';
+    pop.setAttribute('role', 'listbox');
+    Array.from(sel.options).forEach(o => {
+      if (o.value === '') return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dd-opt' + (o.value === sel.value ? ' is-selected' : '');
+      b.textContent = o.textContent;
+      b.addEventListener('click', () => {
+        sel.value = o.value;
+        closeDD();
+        syncDD(sel);
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        btn.focus();
+      });
+      pop.appendChild(b);
+    });
+    document.body.appendChild(pop);
+    const r = btn.getBoundingClientRect();
+    pop.style.minWidth = Math.max(r.width, 110) + 'px';
+    const ph = pop.offsetHeight;
+    let top = r.bottom + 6;
+    if (top + ph > window.innerHeight - 8 && r.top - ph - 6 > 8) top = r.top - ph - 6;
+    const left = Math.max(8, Math.min(r.left, window.innerWidth - pop.offsetWidth - 8));
+    pop.style.top = top + 'px';
+    pop.style.left = left + 'px';
+    btn.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    openDD = { pop, btn };
+  }
+
+  function enhance(sel) {
+    if (sel.parentElement.classList.contains('dd-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'dd-wrap';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.tabIndex = -1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    const label = sel.getAttribute('aria-label');
+    if (label) btn.setAttribute('aria-label', label);
+    btn.innerHTML = '<span class="dd-text"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    btn.addEventListener('click', () => openPop(sel, btn));
+    wrap.appendChild(btn);
+    syncDD(sel);
+  }
+
+  document.addEventListener('click', e => {
+    if (openDD && !openDD.pop.contains(e.target) && !openDD.btn.contains(e.target)) closeDD();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDD(); });
+  window.addEventListener('resize', closeDD);
+  window.addEventListener('scroll', e => {
+    if (openDD && !openDD.pop.contains(e.target)) closeDD();
+  }, true);
+
   /* ---------- persistence ---------- */
   function collectSnapshot() {
     const b2_rows = $$('.sub-row').length;
@@ -270,7 +356,11 @@
   function setRows(count) {
     count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, count));
     const body = $('#b2_body');
-    while (body.children.length < count) body.insertAdjacentHTML('beforeend', rowHTML(body.children.length + 1));
+    closeDD();
+    while (body.children.length < count) {
+      body.insertAdjacentHTML('beforeend', rowHTML(body.children.length + 1));
+      $$('select', body.lastElementChild).forEach(enhance);
+    }
     while (body.children.length > count) body.lastElementChild.remove();
     $('#subCount').textContent = count;
   }
@@ -301,6 +391,7 @@
       $('.smarks', tr).textContent = has ? p : '–';
       if (has) { total += p; count++; }
     });
+    $$('.dd-wrap select').forEach(syncDD);
     const n = $$('.sub-row').length;
     $('#subCount').textContent = n;
     $('#subDec').disabled = !staff || n <= MIN_ROWS;
