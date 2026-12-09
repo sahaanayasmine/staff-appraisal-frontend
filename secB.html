@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance Appraisal – Section B – My Academic Contribution</title>
+  <link rel="stylesheet" href="secB.css" />
+</head>
+<body data-role="staff">
+<div class="card">
+
+  <header class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+    <h1>Performance Appraisal Form</h1>
+    <p class="sub">Arunachala College of Engineering for Women</p>
+  </header>
+
+
+  <main class="main">
+    <div class="mode-banner">HoD mode: enter the marks for B.1. Staff entries are locked.</div>
+
+    <form id="form" novalidate autocomplete="off">
+
+      <section id="pageB">
+        <h2 class="page-title">Section B – My Academic Contribution</h2>
+        <p class="page-sub">B.1 is filled in by the HoD. Fill B.2 for the subjects you handled.</p>
+
+        <!-- B.1 -->
+        <h3 class="sec">B. 1. Course Planning, Execution &amp; Performance Review <span class="marks-tag">– 15 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Sl. No.</th><th class="left">Performance Criterion</th><th>Max. Marks</th><th>Marks Obtained</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="sl">1</td>
+                <td class="crit">Completion of syllabus as per lecture plan</td>
+                <td class="num">1</td>
+                <td><input class="hod-field b1" type="number" name="b1_1" min="0" max="1" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">2</td>
+                <td class="crit">Regularity to class and maintenance of discipline in the class</td>
+                <td class="num">2</td>
+                <td><input class="hod-field b1" type="number" name="b1_2" min="0" max="2" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">3</td>
+                <td class="crit">Effective use of teaching aids and advanced methodologies</td>
+                <td class="num">2</td>
+                <td><input class="hod-field b1" type="number" name="b1_3" min="0" max="2" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">4</td>
+                <td class="crit">Regular uploading of notes and others in Google classroom</td>
+                <td class="num">1</td>
+                <td><input class="hod-field b1" type="number" name="b1_4" min="0" max="1" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">5</td>
+                <td class="crit">Proper maintenance of course file</td>
+                <td class="num">2</td>
+                <td><input class="hod-field b1" type="number" name="b1_5" min="0" max="2" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">6</td>
+                <td class="crit">Conduct of Internal Assessments and assignments with sincerity and timely evaluation</td>
+                <td class="num">1</td>
+                <td><input class="hod-field b1" type="number" name="b1_6" min="0" max="1" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">7</td>
+                <td class="crit">Motivation and relationship with students</td>
+                <td class="num">1</td>
+                <td><input class="hod-field b1" type="number" name="b1_7" min="0" max="1" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">8</td>
+                <td class="crit">Understanding student needs &amp; identifying poor performers and helping them for improvement</td>
+                <td class="num">2</td>
+                <td><input class="hod-field b1" type="number" name="b1_8" min="0" max="2" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">9</td>
+                <td class="crit">Relationship with colleagues &amp; reporting to higher authorities</td>
+                <td class="num">1</td>
+                <td><input class="hod-field b1" type="number" name="b1_9" min="0" max="1" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr>
+                <td class="sl">10</td>
+                <td class="crit">Commitment to work and emotional balance</td>
+                <td class="num">2</td>
+                <td><input class="hod-field b1" type="number" name="b1_10" min="0" max="2" step="0.5" placeholder="HoD" /></td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3" class="score-label">Total Marks Scored =</td>
+                <td class="score" id="score_b1">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* To be filled in by the HoD. If the performance criterion is satisfactorily fulfilled in only one of the two semesters, only 50% of the prescribed marks shall be awarded.</p>
+
+        <!-- B.2 -->
+        <h3 class="sec">B. 2. Performance in University Exam <span class="marks-tag">– 10 Marks</span></h3>
+
+        <div class="counter-row">
+          <span class="counter-label">No. of subjects taken</span>
+          <div class="counter">
+            <button type="button" id="subDec" aria-label="Remove a subject">&minus;</button>
+            <span id="subCount">2</span>
+            <button type="button" id="subInc" aria-label="Add a subject">+</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap scroll-x">
+          <table>
+            <thead><tr><th>Sem</th><th class="left">Name of the Subject &amp; Section</th><th>Theory / Analytical</th><th>Year</th><th>Dept.</th><th>% of Pass</th><th>Marks</th></tr></thead>
+            <tbody id="b2_body"></tbody>
+            <tbody>
+              <tr class="total-row">
+                <td colspan="6" class="score-label">Total Marks =</td>
+                <td class="score" id="b2_total">0</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3" class="score-label">Average Mark = Total Marks / No. of Subjects =</td>
+                <td class="score" id="b2_avg">0</td>
+                <td colspan="2" class="score-label">Marks Scored =</td>
+                <td class="score" id="score_b2">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* Average Marks 95% to 100%, Marks Scored - 10 Marks, 90% to 94% - 8 Marks, 85% to 89% - 6 Marks, 80% to 84% - 4 Marks, Below 80% - 0 Marks.</p>
+
+        <div class="grand"><span>Total – Section B</span><span><span id="score_total">0</span> / 25</span></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="backBtn">Back</button>
+        <button type="button" class="btn primary" id="nextBtn">Next</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const form = $('#form');
+  const KEY = 'appraisal-secB-v1';
+  const role = (function () { try { return localStorage.getItem('appraisal-role') === 'hod' ? 'hod' : 'staff'; } catch (e) { return 'staff'; } })();   // set by the login page: localStorage 'appraisal-role' = 'hod' | 'staff'
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ---------- persistence ---------- */
+  function save() {
+    const data = { b2_rows: $$('.sub-row').length };
+    $$('input,select', form).forEach(el => { if (el.name) data[el.name] = el.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function load() {
+    let data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    setRows(parseInt(data.b2_rows, 10) || 2);
+    $$('input,select', form).forEach(el => { if (el.name && el.name in data) el.value = data[el.name]; });
+  }
+
+  /* ---------- B.2 subject rows (add / remove) ---------- */
+  const MIN_ROWS = 1, MAX_ROWS = 12;
+  const YEARS = ['I', 'II', 'III', 'IV'];
+  const DEPTS = ['CSE', 'IT', 'AI&amp;DS', 'ECE', 'EEE', 'MECH', 'CIVIL', 'S&amp;H'];
+  const opts = (list, ph) => `<option value="" selected>${ph}</option>` + list.map(v => `<option>${v}</option>`).join('');
+
+  function rowHTML(n) {
+    return `<tr class="sub-row">
+      <td><select class="staff-field ssem" name="b2_${n}_sem">${opts(['Even', 'Odd'], 'Sem')}</select></td>
+      <td><div class="name-cell">
+        <input class="staff-field sname" type="text" name="b2_${n}_name" placeholder="Subject name" />
+        <select class="staff-field ssec" name="b2_${n}_sec" aria-label="Section">${opts(['A', 'B', 'C', 'D'], 'Sec')}</select>
+      </div></td>
+      <td><select class="staff-field stype" name="b2_${n}_type">${opts(['Theory', 'Analytical'], 'Select')}</select></td>
+      <td><select class="staff-field syear" name="b2_${n}_year">${opts(YEARS, 'Year')}</select></td>
+      <td><select class="staff-field sdept" name="b2_${n}_dept">${opts(DEPTS, 'Dept')}</select></td>
+      <td><input class="staff-field spass" type="number" name="b2_${n}_pass" min="0" max="100" step="0.01" placeholder="0 - 100" /></td>
+      <td class="calc smarks">–</td>
+    </tr>`;
+  }
+  function setRows(count) {
+    count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, count));
+    const body = $('#b2_body');
+    while (body.children.length < count) body.insertAdjacentHTML('beforeend', rowHTML(body.children.length + 1));
+    while (body.children.length > count) body.lastElementChild.remove();
+    $('#subCount').textContent = count;
+  }
+
+  /* ---------- state + scores ---------- */
+  function slab(avg) {
+    if (avg >= 95) return 10;
+    if (avg >= 90) return 8;
+    if (avg >= 85) return 6;
+    if (avg >= 80) return 4;
+    return 0;
+  }
+
+  function applyState() {
+    const staff = role === 'staff';
+    document.body.dataset.role = role;
+    $$('.staff-field').forEach(el => el.disabled = !staff);
+    $$('.hod-field').forEach(el => { el.disabled = staff; el.required = !staff; });
+
+    /* B.2 – a subject row is complete-or-empty: once one box is filled, all are required */
+    let total = 0, count = 0;
+    $$('.sub-row').forEach(tr => {
+      const fields = $$('input,select', tr);
+      const any = fields.some(el => el.value.trim() !== '');
+      fields.forEach(el => el.required = staff && any);
+      const pass = $('.spass', tr);
+      const p = parseFloat(pass.value);
+      const has = pass.value !== '' && !isNaN(p);
+      $('.smarks', tr).textContent = has ? p : '–';
+      if (has) { total += p; count++; }
+    });
+    const n = $$('.sub-row').length;
+    $('#subCount').textContent = n;
+    $('#subDec').disabled = !staff || n <= MIN_ROWS;
+    $('#subInc').disabled = !staff || n >= MAX_ROWS;
+    const avg = count ? total / count : 0;
+    const b2 = count ? slab(avg) : 0;
+    $('#b2_total').textContent = +total.toFixed(2);
+    $('#b2_avg').textContent = avg.toFixed(2);
+    $('#score_b2').textContent = b2;
+
+    /* B.1 */
+    let b1 = 0;
+    $$('.b1').forEach(el => { b1 += parseFloat(el.value) || 0; });
+    $('#score_b1').textContent = +b1.toFixed(1);
+    $('#score_total').textContent = +(b1 + b2).toFixed(1);
+  }
+
+  function validateSection(sec) {
+    for (const el of $$('input,select', sec)) {
+      if (el.disabled) continue;
+      if (!el.checkValidity()) { el.reportValidity(); return false; }
+    }
+    return true;
+  }
+
+  /* ---------- navigation between the separate pages ---------- */
+  $('#backBtn').addEventListener('click', () => { save(); window.location.href = 'details.html#2'; });
+
+  $('#nextBtn').addEventListener('click', () => {
+    if (!validateSection($('#pageB'))) return;
+    save();
+    window.location.href = 'secC.html';
+  });
+
+  $('#subInc').addEventListener('click', () => { setRows($$('.sub-row').length + 1); applyState(); save(); });
+  $('#subDec').addEventListener('click', () => { setRows($$('.sub-row').length - 1); applyState(); save(); });
+
+  form.addEventListener('input', () => { applyState(); save(); });
+  form.addEventListener('change', () => { applyState(); save(); });
+  form.addEventListener('submit', e => e.preventDefault());
+
+  load(); applyState();
+})();
+</script>
+</body>
+</html>
