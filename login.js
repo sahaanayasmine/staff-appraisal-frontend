@@ -6,7 +6,7 @@ const resetForm = $('#resetForm');
 const fields = [$('#identifier'), $('#resetId')];
 const routes = {
   Admin: 'dashboard.html',
-  Staff: '/details',
+  Staff: 'details.html',
 };
 const API_BASE = 'https://staff-appraisal-backend.onrender.com';
 const FRONTEND_BASE = 'https://staff-appraisal-frontend.onrender.com';
