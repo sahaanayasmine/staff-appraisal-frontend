@@ -151,7 +151,26 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const form = $('#form');
   const KEY = 'appraisal-secB-v1';
-  const role = (function () { try { return localStorage.getItem('appraisal-role') === 'hod' ? 'hod' : 'staff'; } catch (e) { return 'staff'; } })();   // set by the login page: localStorage 'appraisal-role' = 'hod' | 'staff'
+  const API_BASE =
+    window.location.origin.startsWith('https://staff-appraisal-backend.onrender.com') ||
+    window.location.origin.startsWith('http://localhost:5000') ||
+    window.location.origin.startsWith('http://127.0.0.1:5000')
+      ? ''
+      : 'https://staff-appraisal-backend.onrender.com';
+
+  const role = (function () {
+    try {
+      const auth = JSON.parse(sessionStorage.getItem('auth') || 'null');
+      if (auth && typeof auth.role === 'string' && auth.role.toLowerCase() === 'hod') {
+        return 'hod';
+      }
+    } catch (e) {}
+    try {
+      return localStorage.getItem('appraisal-role') === 'hod' ? 'hod' : 'staff';
+    } catch (e) {
+      return 'staff';
+    }
+  })();
 
   function toast(msg) {
     const t = $('#toast');
@@ -160,16 +179,71 @@
   }
 
   /* ---------- persistence ---------- */
-  function save() {
-    const data = { b2_rows: $$('.sub-row').length };
-    $$('input,select', form).forEach(el => { if (el.name) data[el.name] = el.value; });
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  function collectSnapshot() {
+    const b2_rows = $$('.sub-row').length;
+    const form_data = {};
+    $$('input,select', form).forEach(el => {
+      if (el.name) form_data[el.name] = el.value;
+    });
+    const scores = {
+      b1: parseFloat($('#score_b1').textContent) || 0,
+      b2: parseFloat($('#score_b2').textContent) || 0,
+      total: parseFloat($('#score_total').textContent) || 0,
+    };
+    return { form_data, b2_rows, scores };
   }
+
+  function applySnapshot(snapshot = {}) {
+    const rowCount = parseInt(snapshot.b2_rows, 10) || 2;
+    setRows(rowCount);
+    const data = snapshot.form_data || snapshot.data || {};
+    $$('input,select', form).forEach(el => {
+      if (el.name && el.name in data) el.value = data[el.name];
+    });
+  }
+
+  function save(status = 'draft') {
+    const { form_data, b2_rows, scores } = collectSnapshot();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ b2_rows, ...form_data }));
+    } catch (e) {}
+
+    return fetch(`${API_BASE}/api/appraisal/sec-b`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        form_data,
+        b2_rows,
+        scores,
+        status,
+      }),
+    }).catch(err => {
+      console.error('Failed to sync Section B with backend:', err);
+    });
+  }
+
   function load() {
-    let data = {};
-    try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-    setRows(parseInt(data.b2_rows, 10) || 2);
-    $$('input,select', form).forEach(el => { if (el.name && el.name in data) el.value = data[el.name]; });
+    let localData = {};
+    try {
+      localData = JSON.parse(localStorage.getItem(KEY) || '{}');
+    } catch (e) {}
+    applySnapshot({ b2_rows: localData.b2_rows, form_data: localData });
+    applyState();
+
+    fetch(`${API_BASE}/api/appraisal/sec-b`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(serverData => {
+        if (!serverData) return;
+        applySnapshot(serverData);
+        applyState();
+      })
+      .catch(err => {
+        console.error('Failed to load Section B from backend:', err);
+      });
   }
 
   /* ---------- B.2 subject rows (add / remove) ---------- */
@@ -192,6 +266,7 @@
       <td class="calc smarks">–</td>
     </tr>`;
   }
+
   function setRows(count) {
     count = Math.max(MIN_ROWS, Math.min(MAX_ROWS, count));
     const body = $('#b2_body');
@@ -215,7 +290,6 @@
     $$('.staff-field').forEach(el => el.disabled = !staff);
     $$('.hod-field').forEach(el => { el.disabled = staff; el.required = !staff; });
 
-    /* B.2 – a subject row is complete-or-empty: once one box is filled, all are required */
     let total = 0, count = 0;
     $$('.sub-row').forEach(tr => {
       const fields = $$('input,select', tr);
@@ -237,7 +311,6 @@
     $('#b2_avg').textContent = avg.toFixed(2);
     $('#score_b2').textContent = b2;
 
-    /* B.1 */
     let b1 = 0;
     $$('.b1').forEach(el => { b1 += parseFloat(el.value) || 0; });
     $('#score_b1').textContent = +b1.toFixed(1);
@@ -253,22 +326,28 @@
   }
 
   /* ---------- navigation between the separate pages ---------- */
-  $('#backBtn').addEventListener('click', () => { save(); window.location.href = 'details.html#2'; });
+  $('#backBtn').addEventListener('click', () => {
+    save('draft');
+    window.location.href = 'details.html#2';
+  });
 
   $('#nextBtn').addEventListener('click', () => {
     if (!validateSection($('#pageB'))) return;
-    save();
-    window.location.href = 'secC.html';
+    save(role === 'staff' ? 'submitted' : 'verified');
+    toast(role === 'staff' ? 'Section B saved. Moving to next section…' : 'Section B marks saved.');
+    setTimeout(() => {
+      window.location.href = 'secC.html';
+    }, 350);
   });
 
-  $('#subInc').addEventListener('click', () => { setRows($$('.sub-row').length + 1); applyState(); save(); });
-  $('#subDec').addEventListener('click', () => { setRows($$('.sub-row').length - 1); applyState(); save(); });
+  $('#subInc').addEventListener('click', () => { setRows($$('.sub-row').length + 1); applyState(); save('draft'); });
+  $('#subDec').addEventListener('click', () => { setRows($$('.sub-row').length - 1); applyState(); save('draft'); });
 
-  form.addEventListener('input', () => { applyState(); save(); });
-  form.addEventListener('change', () => { applyState(); save(); });
+  form.addEventListener('input', () => { applyState(); save('draft'); });
+  form.addEventListener('change', () => { applyState(); save('draft'); });
   form.addEventListener('submit', e => e.preventDefault());
 
-  load(); applyState();
+  load();
 })();
 </script>
 </body>

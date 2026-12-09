@@ -944,6 +944,9 @@
       if (!validateSection($('#page1'))) { go(1); validateSection($('#page1')); return; }
       if (!validateSection($('#page2'))) return;
       save('submitted'); toast('Submitted. Waiting for HoD verification.');
+      setTimeout(() => {
+        window.location.href = 'secB.html';
+      }, 400);
     } else {
       const open = $$('tr[data-row]').filter(tr => rowStatus(tr) === 'pending');
       if (open.length) {
