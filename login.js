@@ -85,7 +85,7 @@ loginForm.addEventListener('submit', async (e) => {
 
     sessionStorage.setItem('auth', JSON.stringify(data.user));
 
-    const target = data.redirect || routes[data.user.role];
+    const target = routes[data.user.role] || data.redirect;
     if (!target) {
       showMsg(msg, `The ${data.user.role} dashboard is not available yet.`, true);
       return;
