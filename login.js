@@ -4,8 +4,11 @@ const card = $('#card');
 const loginForm = $('#loginForm');
 const resetForm = $('#resetForm');
 const fields = [$('#identifier'), $('#resetId')];
-const routes = { Admin: 'dashboard.html' };
-const API_BASE = 'http://127.0.0.1:5000';
+const routes = {
+  Admin: 'dashboard.html',
+  Staff: '/details',
+};
+const API_BASE = 'https://staff-appraisal-backend.onrender.com';
 let role = '';
 
 const go = (view) => { card.dataset.view = view; };
@@ -69,6 +72,7 @@ loginForm.addEventListener('submit', async (e) => {
     const res = await fetch(`${API_BASE}/api/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
       body: JSON.stringify(payload),
     });
     const data = await res.json();
@@ -80,12 +84,13 @@ loginForm.addEventListener('submit', async (e) => {
 
     sessionStorage.setItem('auth', JSON.stringify(data.user));
 
-    if (!routes[data.user.role]) {
+    const target = data.redirect || routes[data.user.role];
+    if (!target) {
       showMsg(msg, `The ${data.user.role} dashboard is not available yet.`, true);
       return;
     }
 
-    location.href = routes[data.user.role];
+    location.href = target.startsWith('http') ? target : `${API_BASE}${target}`;
   } catch {
     showMsg(msg, 'Could not reach the backend server.', true);
   }

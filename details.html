@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance Appraisal – Employee Details &amp; My Qualification &amp; Experience</title>
+  <link rel="stylesheet" href="details.css" />
+</head>
+<body data-role="staff">
+<div class="card">
+
+  <header class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+    <h1>Performance Appraisal Form</h1>
+    <p class="sub">Arunachala College of Engineering for Women</p>
+  </header>
+
+  <main class="main">
+    <div class="mode-banner">HoD mode: staff entries are locked. You can only Approve or Decline each row. Declined rows add no marks.</div>
+
+    <form id="form" novalidate autocomplete="off">
+
+      <!-- ================= PAGE 1 : EMPLOYEE DETAILS ================= -->
+      <section id="page1" data-page="1">
+        <h2 class="page-title">Employee Details</h2>
+        <p class="page-sub">All fields are required.</p>
+
+        <div class="tbl-wrap">
+          <table class="details">
+            <thead><tr><th>Particulars</th><th>Details</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="label">Name</td>
+                <td><input class="staff-field" type="text" id="name" name="name" required placeholder="Full name" /></td>
+              </tr>
+              <tr>
+                <td class="label">Designation <span class="sub">(As per ANNA University Inspection)</span></td>
+                <td>
+                  <select class="staff-field" id="designation" name="designation" required>
+                    <option value="" selected disabled>Select designation</option>
+                    <option>Assistant Professor</option>
+                    <option>Associate Professor</option>
+                    <option>Professor</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="other-wrap" hidden>
+                    <input class="staff-field" type="text" id="designation_other" name="designation_other" placeholder="Type your designation" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="label">Department</td>
+                <td>
+                  <select class="staff-field" id="department" name="department" required>
+                    <option value="" selected disabled>Select department</option>
+                    <option>Computer Science &amp; Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Artificial Intelligence &amp; Data Science</option>
+                    <option>Electronics &amp; Communication Engineering</option>
+                    <option>Electrical &amp; Electronics Engineering</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Science &amp; Humanities</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="other-wrap" hidden>
+                    <input class="staff-field" type="text" id="department_other" name="department_other" placeholder="Type your department" />
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="label">Date of Joining</td>
+                <td><input class="staff-field date-picker" type="text" id="doj" name="doj" placeholder="DD-MM-YYYY" required /></td>
+              </tr>
+              <tr>
+                <td class="label">Date of Birth</td>
+                <td><input class="staff-field date-picker" type="text" id="dob" name="dob" placeholder="DD-MM-YYYY" required /></td>
+              </tr>
+              <tr>
+                <td class="label">Age</td>
+                <td><input type="number" id="age" name="age" readonly placeholder="Calculated from date of birth" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guidelines">
+          <h4>General Guidelines</h4>
+          <ol>
+            <li>The duly completed Performance Appraisal Form shall be submitted through the respective Head of the Department and forwarded to the Principal.</li>
+            <li>All particulars furnished by the faculty member shall be verified by the HoD against relevant institutional records, original documents or supporting certificates and shall be duly countersigned/validated by the Principal.</li>
+            <li>Faculty members are requested to carefully read the instructions provided under each section before completing the form.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================= PAGE 2 : MY QUALIFICATION & EXPERIENCE ================= -->
+      <section id="page2" data-page="2" hidden>
+        <h2 class="page-title">My Qualification &amp; Experience</h2>
+        <p class="page-sub">All fields are required. Marks are calculated automatically and count only after the HoD approves the row.</p>
+
+        <!-- A.1 -->
+        <h3 class="sec">A. 1. Educational Qualification <span class="marks-tag">– 5 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Qualification</th><th>Pursuing</th><th>Completed</th><th>Verified by HoD</th></tr></thead>
+            <tbody>
+              <tr data-row="a1_phd">
+                <td class="label">Ph.D</td>
+                <td><input class="staff-field" type="text" name="a1_phd_pursuing" required /></td>
+                <td><input class="staff-field" type="text" name="a1_phd_completed" required /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a1_phd" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a1_phd" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a1_net">
+                <td class="label">SLET / NET</td>
+                <td><input class="staff-field" type="text" name="a1_net_pursuing" required /></td>
+                <td><input class="staff-field" type="text" name="a1_net_completed" required /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a1_net" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a1_net" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3" class="score-label">Marks Scored =</td>
+                <td class="score" id="score_a1">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* 5 marks for possessing a Ph.D. degree or qualifying in SLET/NET (Completed column, HoD approved).</p>
+
+        <!-- A.2 -->
+        <h3 class="sec">A. 2. Total Professional Experience <span class="marks-tag">– 5 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nature of Service</th><th>Years</th><th>Months</th><th>Verified by HoD</th></tr></thead>
+            <tbody>
+              <tr data-row="a2_college" class="exp-row">
+                <td class="label">College Teaching</td>
+                <td><input class="staff-field yrs" type="number" min="0" max="60" step="1" name="a2_college_years" required placeholder="0" /></td>
+                <td><input class="staff-field mos" type="number" min="0" max="11" step="1" name="a2_college_months" required placeholder="0" /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a2_college" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a2_college" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a2_research" class="exp-row">
+                <td class="label">Research Organization</td>
+                <td><input class="staff-field yrs" type="number" min="0" max="60" step="1" name="a2_research_years" required placeholder="0" /></td>
+                <td><input class="staff-field mos" type="number" min="0" max="11" step="1" name="a2_research_months" required placeholder="0" /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a2_research" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a2_research" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a2_industry" class="exp-row">
+                <td class="label">Industry</td>
+                <td><input class="staff-field yrs" type="number" min="0" max="60" step="1" name="a2_industry_years" required placeholder="0" /></td>
+                <td><input class="staff-field mos" type="number" min="0" max="11" step="1" name="a2_industry_months" required placeholder="0" /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a2_industry" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a2_industry" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a2_others" class="exp-row">
+                <td class="label">Others</td>
+                <td><input class="staff-field yrs" type="number" min="0" max="60" step="1" name="a2_others_years" required placeholder="0" /></td>
+                <td><input class="staff-field mos" type="number" min="0" max="11" step="1" name="a2_others_months" required placeholder="0" /></td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a2_others" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a2_others" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td class="label">Total (claimed)</td>
+                <td id="a2_tot_y">0</td>
+                <td id="a2_tot_m">0</td>
+                <td class="hod-cell" id="a2_approved_note">Approved: 0 of 4</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3" class="score-label">Marks Scored =</td>
+                <td class="score" id="score_a2">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* One mark shall be awarded for each year of experience (only HoD-approved rows are counted, maximum 5).</p>
+
+        <!-- A.3 -->
+        <h3 class="sec">A. 3. Experience at Arunachala <span class="marks-tag">– 5 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Designation</th><th>From</th><th>To</th><th>Years</th><th>Months</th><th>Verified by HoD</th></tr></thead>
+            <tbody>
+              <tr data-row="a3_asst" class="svc-row">
+                <td class="label">Assistant Professor
+                  <label class="na-row"><input class="staff-field na-toggle" type="checkbox" name="a3_asst_na" />Not applicable</label></td>
+                <td><input class="staff-field date-picker from" type="text" name="a3_asst_from" placeholder="DD-MM-YYYY" required /></td>
+                <td><input class="staff-field date-picker to" type="text" name="a3_asst_to" placeholder="DD-MM-YYYY" required /></td>
+                <td class="calc svc-y">–</td>
+                <td class="calc svc-m">–</td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a3_asst" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a3_asst" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a3_assoc" class="svc-row">
+                <td class="label">Associate Professor
+                  <label class="na-row"><input class="staff-field na-toggle" type="checkbox" name="a3_assoc_na" />Not applicable</label></td>
+                <td><input class="staff-field date-picker from" type="text" name="a3_assoc_from" placeholder="DD-MM-YYYY" required /></td>
+                <td><input class="staff-field date-picker to" type="text" name="a3_assoc_to" placeholder="DD-MM-YYYY" required /></td>
+                <td class="calc svc-y">–</td>
+                <td class="calc svc-m">–</td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a3_assoc" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a3_assoc" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr data-row="a3_prof" class="svc-row">
+                <td class="label">Professor
+                  <label class="na-row"><input class="staff-field na-toggle" type="checkbox" name="a3_prof_na" />Not applicable</label></td>
+                <td><input class="staff-field date-picker from" type="text" name="a3_prof_from" placeholder="DD-MM-YYYY" required /></td>
+                <td><input class="staff-field date-picker to" type="text" name="a3_prof_to" placeholder="DD-MM-YYYY" required /></td>
+                <td class="calc svc-y">–</td>
+                <td class="calc svc-m">–</td>
+                <td class="hod-cell">
+                  <span class="badge pending">Pending</span>
+                  <div class="hod-control">
+                    <label class="yes"><input type="radio" name="hod_a3_prof" value="approved" />Approve</label>
+                    <label class="no"><input type="radio" name="hod_a3_prof" value="declined" />Decline</label>
+                  </div>
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="3" class="label">Total (claimed)</td>
+                <td class="calc" id="a3_tot_y">0</td>
+                <td class="calc" id="a3_tot_m">0</td>
+                <td class="hod-cell" id="a3_approved_note">Approved: 0</td>
+              </tr>
+              <tr class="total-row">
+                <td colspan="5" class="score-label">Marks Scored =</td>
+                <td class="score" id="score_a3">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* One mark shall be awarded for each year of service at ACEW (only HoD-approved rows are counted, maximum 5).</p>
+
+        <div class="grand"><span>Total – My Qualification &amp; Experience</span><span><span id="score_total">0</span> / 15</span></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="backBtn" hidden>Back</button>
+        <button type="button" class="btn primary" id="nextBtn">Next</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const form = $('#form');
+  const KEY = 'appraisal-details-v1';
+  const API_BASE = window.location.origin.startsWith('https://staff-appraisal-backend.onrender.com') || window.location.origin.startsWith('http://localhost:5000')
+    ? ''
+    : 'https://staff-appraisal-backend.onrender.com';
+  let role = 'staff';
+  let page = 1;
+
+  /* ---------- helpers ---------- */
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+  function rowStatus(tr) {
+    if (tr.classList.contains('is-na')) return 'na';
+    const c = $('input[type=radio]:checked', tr);
+    return c ? c.value : 'pending';
+  }
+  function monthsBetween(d1, d2) {             // whole months between two Date objects
+    let m = (d2.getFullYear() - d1.getFullYear()) * 12 + (d2.getMonth() - d1.getMonth());
+    if (d2.getDate() < d1.getDate()) m -= 1;
+    return Math.max(0, m);
+  }
+
+  /* ---------- date helpers (format: dd-mm-yyyy) ---------- */
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const WEEKDAYS = ['S','M','T','W','T','F','S'];
+  const pad2 = n => String(n).padStart(2, '0');
+  const fmtDMY = (y, m, d) => `${pad2(d)}-${pad2(m + 1)}-${y}`;
+  const parseDMY = str => {
+    if (!str) return null;
+    const match = /^(\d{2})-(\d{2})-(\d{4})$/.exec(str.trim());
+    if (!match) return null;
+    const d = +match[1], m = +match[2] - 1, y = +match[3];
+    const dt = new Date(y, m, d);
+    return (dt.getFullYear() === y && dt.getMonth() === m && dt.getDate() === d) ? dt : null;
+  };
+  const isoToDMY = str => {                    // converts older saved yyyy-mm-dd values
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : str;
+  };
+
+  const now = new Date();
+  const maxDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const pickers = [];
+  let activePicker = null;
+
+  // validity of a typed/picked date (empty is handled by "required")
+  function checkDate(el) {
+    if (!el.value) { el.setCustomValidity(''); return; }
+    const dt = parseDMY(el.value);
+    const minY = +el.dataset.minYear || 1950;
+    if (!dt || dt > maxDateObj || dt.getFullYear() < minY) {
+      el.setCustomValidity('Enter a valid date as dd-mm-yyyy');
+    } else {
+      el.setCustomValidity('');
+    }
+  }
+
+  const sharedPop = document.createElement('div');
+  sharedPop.className = 'cal-pop';
+  sharedPop.hidden = true;
+  document.body.appendChild(sharedPop);
+
+  sharedPop.addEventListener('click', e => e.stopPropagation());
+
+  function positionPopover(anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const popW = 312;
+    const popH = sharedPop.offsetHeight || 344;
+    const gap = 6;
+
+    let left = rect.left;
+    if (left + popW > window.innerWidth - 12) left = window.innerWidth - popW - 12;
+    if (left < 12) left = 12;
+
+    let top = rect.bottom + gap;
+    if (top + popH > window.innerHeight - 12 && rect.top - gap - popH >= 12) {
+      top = rect.top - gap - popH;
+    }
+
+    sharedPop.style.left = `${Math.round(left)}px`;
+    sharedPop.style.top = `${Math.round(top)}px`;
+  }
+
+  function closeAllCalendars() {
+    sharedPop.hidden = true;
+    activePicker = null;
+  }
+
+  const CHEVRON = `<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+  const MONTHS_SHORT = MONTHS.map(m => m.slice(0, 3));
+
+  function bindCalendar(inputEl, { minYear, maxYear, defaultYear, onSelect } = {}) {
+    const minY = minYear ?? 1950;
+    const maxY = maxYear ?? maxDateObj.getFullYear();
+    const defY = defaultYear ?? maxY;
+    const curMonth = maxDateObj.getMonth();
+
+    inputEl.classList.add('cal-input');
+    inputEl.maxLength = 10;
+    inputEl.inputMode = 'numeric';
+    inputEl.dataset.minYear = minY;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'cal-wrap';
+    inputEl.parentNode.insertBefore(wrap, inputEl);
+    wrap.appendChild(inputEl);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-btn';
+    btn.setAttribute('aria-label', 'Choose date');
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+    wrap.appendChild(btn);
+
+    let viewYear = defY;
+    let viewMonth = curMonth;
+    let panel = null;
+
+    function clampView() {
+      viewYear = Math.min(maxY, Math.max(minY, viewYear));
+      if (viewYear === maxY && viewMonth > curMonth) viewMonth = curMonth;
+    }
+
+    function syncView() {
+      const parsed = parseDMY(inputEl.value);
+      if (parsed) {
+        viewYear = parsed.getFullYear();
+        viewMonth = parsed.getMonth();
+      } else {
+        viewYear = defY;
+        viewMonth = curMonth;
+      }
+      panel = null;
+      clampView();
+    }
+
+    function commitValue(dmyStr) {
+      inputEl.value = dmyStr;
+      closeAllCalendars();
+      if (typeof onSelect === 'function') onSelect();
+      if (role === 'staff' && inputEl.classList.contains('staff-field')) {
+        const tr = inputEl.closest('tr[data-row]');
+        if (tr) $$('input[type=radio]', tr).forEach(r => r.checked = false);
+      }
+      applyState();
+      save();
+    }
+
+    function render() {
+      const selected = parseDMY(inputEl.value);
+      const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+      const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+
+      const cells = [];
+      for (let i = 0; i < totalCells; i++) {
+        if (i < firstDay) {
+          const d = prevMonthDays - firstDay + 1 + i;
+          cells.push(`<button type="button" class="cal-day is-muted" disabled tabindex="-1">${d}</button>`);
+        } else if (i < firstDay + daysInMonth) {
+          const d = i - firstDay + 1;
+          const dt = new Date(viewYear, viewMonth, d);
+          const dmy = fmtDMY(viewYear, viewMonth, d);
+          const isFuture = dt > maxDateObj;
+          const isToday = dt.getTime() === maxDateObj.getTime();
+          const isSel = selected && selected.getTime() === dt.getTime();
+          const cls = [
+            'cal-day',
+            isToday ? 'is-today' : '',
+            isSel ? 'is-selected' : ''
+          ].filter(Boolean).join(' ');
+          cells.push(`<button type="button" class="${cls}" data-date="${dmy}"${isFuture ? ' disabled' : ''}>${d}</button>`);
+        } else {
+          const d = i - (firstDay + daysInMonth) + 1;
+          cells.push(`<button type="button" class="cal-day is-muted" disabled tabindex="-1">${d}</button>`);
+        }
+      }
+
+      let panelHTML = '';
+      if (panel === 'month') {
+        panelHTML = `<div class="cal-panel"><div class="cal-grid cal-grid-month">` +
+          MONTHS_SHORT.map((m, idx) => {
+            const dis = viewYear === maxY && idx > curMonth;
+            return `<button type="button" class="cal-opt${idx === viewMonth ? ' is-selected' : ''}" data-month="${idx}"${dis ? ' disabled' : ''}>${m}</button>`;
+          }).join('') + `</div></div>`;
+      } else if (panel === 'year') {
+        const ys = [];
+        for (let y = maxY; y >= minY; y--) {
+          ys.push(`<button type="button" class="cal-opt${y === viewYear ? ' is-selected' : ''}" data-year="${y}">${y}</button>`);
+        }
+        panelHTML = `<div class="cal-panel"><div class="cal-grid cal-grid-year">${ys.join('')}</div></div>`;
+      }
+
+      const prevDisabled = viewYear === minY && viewMonth === 0;
+      const nextDisabled = viewYear === maxY && viewMonth >= curMonth;
+
+      sharedPop.innerHTML = `
+        <div class="cal-head">
+          <div class="cal-title-group">
+            <button type="button" class="cal-title-btn${panel === 'month' ? ' is-open' : ''}" data-panel="month" aria-label="Choose month">${MONTHS[viewMonth]}${CHEVRON}</button>
+            <button type="button" class="cal-title-btn${panel === 'year' ? ' is-open' : ''}" data-panel="year" aria-label="Choose year">${viewYear}${CHEVRON}</button>
+          </div>
+          <div class="cal-arrows">
+            <button type="button" class="cal-nav" data-nav="-1" aria-label="Previous month"${prevDisabled ? ' disabled' : ''}>
+              <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="cal-nav" data-nav="1" aria-label="Next month"${nextDisabled ? ' disabled' : ''}>
+              <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="cal-weekdays">${WEEKDAYS.map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="cal-days">${cells.join('')}</div>
+        <div class="cal-foot">
+          <button type="button" class="cal-clear">Clear</button>
+          <button type="button" class="cal-today">Today</button>
+        </div>
+        ${panelHTML}
+      `;
+
+      sharedPop.querySelector('[data-nav="-1"]').addEventListener('click', () => {
+        if (viewMonth === 0) {
+          if (viewYear > minY) { viewMonth = 11; viewYear--; }
+        } else viewMonth--;
+        render();
+      });
+      sharedPop.querySelector('[data-nav="1"]').addEventListener('click', () => {
+        if (viewMonth === 11) {
+          if (viewYear < maxY) { viewMonth = 0; viewYear++; }
+        } else viewMonth++;
+        clampView();
+        render();
+      });
+      sharedPop.querySelectorAll('.cal-title-btn').forEach(tb => {
+        tb.addEventListener('click', () => {
+          panel = panel === tb.dataset.panel ? null : tb.dataset.panel;
+          render();
+        });
+      });
+      sharedPop.querySelectorAll('[data-month]').forEach(o => {
+        o.addEventListener('click', () => { viewMonth = +o.dataset.month; panel = null; render(); });
+      });
+      sharedPop.querySelectorAll('[data-year]').forEach(o => {
+        o.addEventListener('click', () => { viewYear = +o.dataset.year; panel = null; clampView(); render(); });
+      });
+      sharedPop.querySelectorAll('.cal-day[data-date]').forEach(dayBtn => {
+        dayBtn.addEventListener('click', () => commitValue(dayBtn.dataset.date));
+      });
+      sharedPop.querySelector('.cal-clear').addEventListener('click', () => commitValue(''));
+      sharedPop.querySelector('.cal-today').addEventListener('click', () => {
+        commitValue(fmtDMY(maxDateObj.getFullYear(), maxDateObj.getMonth(), maxDateObj.getDate()));
+      });
+
+      if (panel === 'year') {
+        const p = sharedPop.querySelector('.cal-panel');
+        const s = p && p.querySelector('.cal-opt.is-selected');
+        if (p && s) p.scrollTop = s.offsetTop - p.clientHeight / 2 + s.offsetHeight / 2;
+      }
+
+      if (!sharedPop.hidden) positionPopover(inputEl);
+    }
+
+    function open() {
+      if (inputEl.disabled) return;
+      if (activePicker === api && !sharedPop.hidden) {
+        closeAllCalendars();
+        return;
+      }
+      closeDD();
+      activePicker = api;
+      syncView();
+      render();
+      sharedPop.hidden = false;
+      positionPopover(inputEl);
+    }
+
+    function syncDisabled() {
+      btn.disabled = inputEl.disabled;
+      if (inputEl.disabled && activePicker === api) closeAllCalendars();
+    }
+
+    inputEl.addEventListener('input', () => {
+      const digits = inputEl.value.replace(/\D/g, '').slice(0, 8);
+      let out = digits.slice(0, 2);
+      if (digits.length > 2) out += '-' + digits.slice(2, 4);
+      if (digits.length > 4) out += '-' + digits.slice(4);
+      if (out !== inputEl.value) inputEl.value = out;
+      if (activePicker === api && !sharedPop.hidden) { syncView(); render(); }
+    });
+    inputEl.addEventListener('change', () => {
+      checkDate(inputEl);
+      if (inputEl.value && !inputEl.checkValidity()) toast('Enter a valid date as dd-mm-yyyy.');
+    });
+    inputEl.addEventListener('keydown', e => {
+      if (e.key === 'Tab') closeAllCalendars();
+    });
+
+    inputEl.addEventListener('click', open);
+    btn.addEventListener('click', open);
+
+    const api = { inputEl, syncDisabled, syncView };
+    pickers.push(api);
+    return api;
+  }
+
+  /* ---------- custom dropdowns ---------- */
+  const dropdowns = [];
+  let activeDD = null;
+
+  const ddPop = document.createElement('div');
+  ddPop.className = 'dd-pop';
+  ddPop.hidden = true;
+  document.body.appendChild(ddPop);
+  ddPop.addEventListener('click', e => e.stopPropagation());
+
+  function closeDD() {
+    ddPop.hidden = true;
+    if (activeDD) activeDD.btn.classList.remove('is-open');
+    activeDD = null;
+  }
+
+  function positionDD(anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const popH = ddPop.offsetHeight || 260;
+    const gap = 6;
+    ddPop.style.width = `${Math.round(rect.width)}px`;
+
+    let left = rect.left;
+    if (left + rect.width > window.innerWidth - 12) left = window.innerWidth - rect.width - 12;
+    if (left < 12) left = 12;
+
+    let top = rect.bottom + gap;
+    if (top + popH > window.innerHeight - 12 && rect.top - gap - popH >= 12) {
+      top = rect.top - gap - popH;
+    }
+    ddPop.style.left = `${Math.round(left)}px`;
+    ddPop.style.top = `${Math.round(top)}px`;
+  }
+
+  function bindDropdown(sel) {
+    const wrap = document.createElement('div');
+    wrap.className = 'dd-wrap';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    wrap.appendChild(btn);
+
+    const placeholder = (sel.querySelector('option[value=""]') || {}).textContent || 'Select';
+
+    function sync() {
+      const has = !!sel.value;
+      btn.innerHTML = `<span class="dd-text${has ? '' : ' is-placeholder'}"></span>${CHEVRON}`;
+      btn.firstChild.textContent = has ? sel.value : placeholder;
+      btn.disabled = sel.disabled;
+      if (sel.disabled && activeDD === api) closeDD();
+    }
+
+    function open() {
+      if (sel.disabled) return;
+      if (activeDD === api && !ddPop.hidden) { closeDD(); return; }
+      closeAllCalendars();
+      closeDD();
+      activeDD = api;
+      btn.classList.add('is-open');
+      ddPop.innerHTML = Array.from(sel.options)
+        .filter(o => o.value !== '')
+        .map(o => `<button type="button" class="dd-opt${o.value === sel.value ? ' is-selected' : ''}" data-v="${o.value.replace(/"/g, '&quot;')}">${o.textContent}</button>`)
+        .join('');
+      ddPop.querySelectorAll('.dd-opt').forEach(ob => {
+        ob.addEventListener('click', () => {
+          sel.value = ob.dataset.v;
+          closeDD();
+          sel.dispatchEvent(new Event('input', { bubbles: true }));
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      });
+      ddPop.hidden = false;
+      positionDD(btn);
+      const s = ddPop.querySelector('.is-selected');
+      if (s) ddPop.scrollTop = s.offsetTop - ddPop.clientHeight / 2 + s.offsetHeight / 2;
+    }
+
+    btn.addEventListener('click', open);
+    btn.addEventListener('keydown', e => { if (e.key === 'Tab') closeDD(); });
+
+    const api = { sel, btn, sync };
+    dropdowns.push(api);
+    sync();
+    return api;
+  }
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.cal-wrap') && !e.target.closest('.cal-pop')) {
+      closeAllCalendars();
+    }
+    if (!e.target.closest('.dd-wrap') && !e.target.closest('.dd-pop')) {
+      closeDD();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeAllCalendars(); closeDD(); }
+  });
+  window.addEventListener('resize', () => {
+    if (!sharedPop.hidden && activePicker) positionPopover(activePicker.inputEl);
+    if (!ddPop.hidden && activeDD) positionDD(activeDD.btn);
+  });
+  window.addEventListener('scroll', () => {
+    if (!sharedPop.hidden && activePicker) positionPopover(activePicker.inputEl);
+    if (!ddPop.hidden && activeDD) positionDD(activeDD.btn);
+  }, true);
+
+  /* ---------- live title case ---------- */
+  function titleCaseLive(el) {
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    const next = el.value.replace(
+      /(^|[\s\-/.(])([a-zA-Z])/g,
+      (_, sep, ch) => sep + ch.toUpperCase()
+    );
+    if (next !== el.value) {
+      el.value = next;
+      if (start !== null && end !== null) el.setSelectionRange(start, end);
+    }
+  }
+  ['#name', '#designation_other'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('input', () => titleCaseLive(el));
+  });
+
+  /* ---------- persistence ---------- */
+  function collectFormSnapshot() {
+    const data = {};
+    const hodDecisions = {};
+    $$('input,select', form).forEach(el => {
+      if (!el.name) return;
+      if (el.name.startsWith('hod_')) {
+        if (el.type === 'radio' && el.checked) hodDecisions[el.name] = el.value;
+        return;
+      }
+      if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
+      else if (el.type === 'checkbox') data[el.name] = el.checked;
+      else data[el.name] = el.value;
+    });
+    const scores = {
+      a1: Number($('#score_a1').textContent) || 0,
+      a2: Number($('#score_a2').textContent) || 0,
+      a3: Number($('#score_a3').textContent) || 0,
+      total: Number($('#score_total').textContent) || 0,
+    };
+    return { data, hodDecisions, scores };
+  }
+
+  function applySnapshot(snapshot = {}) {
+    const data = snapshot.form_data || snapshot.data || {};
+    const hodDecisions = snapshot.hod_decisions || snapshot.hodDecisions || {};
+    $$('input,select', form).forEach(el => {
+      if (!el.name) return;
+      if (el.name.startsWith('hod_')) {
+        if (el.type === 'radio' && el.name in hodDecisions) {
+          el.checked = hodDecisions[el.name] === el.value;
+        }
+        return;
+      }
+      if (!(el.name in data)) return;
+      if (el.type === 'radio') el.checked = data[el.name] === el.value;
+      else if (el.type === 'checkbox') el.checked = !!data[el.name];
+      else el.value = el.classList.contains('date-picker') ? isoToDMY(data[el.name]) : data[el.name];
+    });
+  }
+
+  function save(status = 'draft') {
+    const { data, hodDecisions, scores } = collectFormSnapshot();
+    const combinedLocal = { ...data, ...hodDecisions };
+    try { localStorage.setItem(KEY, JSON.stringify(combinedLocal)); } catch (e) {}
+
+    fetch(`${API_BASE}/api/appraisal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        form_data: data,
+        hod_decisions: hodDecisions,
+        scores,
+        status,
+      }),
+    }).catch(err => {
+      console.error('Failed to sync appraisal with backend:', err);
+    });
+  }
+
+  function load() {
+    let localData = {};
+    try { localData = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    applySnapshot({ data: localData, hodDecisions: localData });
+    calcAge();
+    applyState();
+
+    fetch(`${API_BASE}/api/appraisal`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+      .then(res => (res.ok ? res.json() : null))
+      .then(serverData => {
+        if (!serverData) return;
+        applySnapshot(serverData);
+        calcAge();
+        applyState();
+      })
+      .catch(err => {
+        console.error('Failed to load appraisal from backend:', err);
+      });
+  }
+
+  /* ---------- state (roles, other-fields, N/A rows, badges, scores) ---------- */
+  function applyState() {
+    const staff = role === 'staff';
+    document.body.dataset.role = role;
+
+    $$('.staff-field').forEach(el => el.disabled = !staff);
+    $$('.hod-control input').forEach(el => el.disabled = staff);
+
+    ['designation', 'department'].forEach(id => {
+      const sel = $('#' + id), other = $('#' + id + '_other');
+      const show = sel.value === 'Other';
+      other.closest('.other-wrap').hidden = !show;
+      other.required = show;
+    });
+
+    $$('.na-toggle').forEach(cb => {
+      const tr = cb.closest('tr'), na = cb.checked;
+      tr.classList.toggle('is-na', na);
+      $$('.date-picker', tr).forEach(d => {
+        d.required = !na;
+        if (na) { d.value = ''; d.disabled = true; }
+      });
+      if (na) $$('input[type=radio]', tr).forEach(r => r.checked = false);
+    });
+
+    pickers.forEach(p => p.syncDisabled());
+    dropdowns.forEach(d => d.sync());
+    recalc();
+  }
+
+  function recalc() {
+    pickers.forEach(p => checkDate(p.inputEl));
+
+    $$('tr[data-row]').forEach(tr => {
+      const s = rowStatus(tr), b = $('.badge', tr);
+      b.className = 'badge ' + s;
+      b.textContent = { pending: 'Pending', approved: 'Approved', declined: 'Declined', na: 'N/A' }[s];
+      tr.classList.remove('needs-decision');
+    });
+
+    let a1 = 0;
+    $$('tr[data-row^="a1_"]').forEach(tr => {
+      const done = $('input[name$="_completed"]', tr).value.trim();
+      if (rowStatus(tr) === 'approved' && done && !/^n\s*\/?\s*a$/i.test(done)) a1 = 5;
+    });
+
+    let claimed = 0, approvedM = 0, apprCount = 0;
+    $$('.exp-row').forEach(tr => {
+      const y = parseInt($('.yrs', tr).value, 10) || 0;
+      const m = parseInt($('.mos', tr).value, 10) || 0;
+      claimed += y * 12 + m;
+      if (rowStatus(tr) === 'approved') { approvedM += y * 12 + m; apprCount++; }
+    });
+    $('#a2_tot_y').textContent = Math.floor(claimed / 12);
+    $('#a2_tot_m').textContent = claimed % 12;
+    $('#a2_approved_note').textContent = `Approved: ${apprCount} of 4`;
+    const a2 = Math.min(5, Math.floor(approvedM / 12));
+
+    let svcClaimed = 0, svcM = 0, svcAppr = 0;
+    $$('.svc-row').forEach(tr => {
+      const f = $('.from', tr), t = $('.to', tr);
+      const yCell = $('.svc-y', tr), mCell = $('.svc-m', tr);
+      const fD = parseDMY(f.value), tD = parseDMY(t.value);
+      const validRange = !!(fD && tD && tD >= fD);
+      if (fD && tD && tD < fD) t.setCustomValidity('"To" date must be after "From" date');
+      if (tr.classList.contains('is-na') || !validRange) {
+        yCell.textContent = '–';
+        mCell.textContent = '–';
+        return;
+      }
+      const rowM = monthsBetween(fD, tD);
+      yCell.textContent = Math.floor(rowM / 12);
+      mCell.textContent = rowM % 12;
+      svcClaimed += rowM;
+      if (rowStatus(tr) === 'approved') { svcM += rowM; svcAppr++; }
+    });
+    $('#a3_tot_y').textContent = Math.floor(svcClaimed / 12);
+    $('#a3_tot_m').textContent = svcClaimed % 12;
+    $('#a3_approved_note').textContent = `Approved: ${svcAppr}`;
+    const a3 = Math.min(5, Math.floor(svcM / 12));
+
+    $('#score_a1').textContent = a1;
+    $('#score_a2').textContent = a2;
+    $('#score_a3').textContent = a3;
+    $('#score_total').textContent = a1 + a2 + a3;
+  }
+
+  function calcAge() {
+    const parsed = parseDMY($('#dob').value);
+    if (!parsed) { $('#age').value = ''; return; }
+    let a = maxDateObj.getFullYear() - parsed.getFullYear();
+    if (
+      maxDateObj.getMonth() < parsed.getMonth() ||
+      (maxDateObj.getMonth() === parsed.getMonth() && maxDateObj.getDate() < parsed.getDate())
+    ) {
+      a--;
+    }
+    $('#age').value = a >= 0 ? a : '';
+  }
+
+  /* ---------- navigation ---------- */
+  function go(n) {
+    closeAllCalendars();
+    closeDD();
+    page = n;
+    $('#page1').hidden = n !== 1;
+    $('#page2').hidden = n !== 2;
+    $('#backBtn').hidden = n === 1;
+    $('#nextBtn').textContent = n === 1 ? 'Next' : (role === 'staff' ? 'Submit' : 'Save verification');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function validateSection(sec) {
+    for (const el of $$('input,select', sec)) {
+      if (el.disabled) continue;
+      if (!el.checkValidity()) { el.reportValidity(); return false; }
+    }
+    return true;
+  }
+
+  /* ---------- events ---------- */
+  $('#backBtn').addEventListener('click', () => go(1));
+
+  $('#nextBtn').addEventListener('click', () => {
+    if (page === 1) {
+      if (role === 'staff' && !validateSection($('#page1'))) return;
+      save('draft'); go(2); return;
+    }
+    if (role === 'staff') {
+      if (!validateSection($('#page1'))) { go(1); validateSection($('#page1')); return; }
+      if (!validateSection($('#page2'))) return;
+      save('submitted'); toast('Submitted. Waiting for HoD verification.');
+    } else {
+      const open = $$('tr[data-row]').filter(tr => rowStatus(tr) === 'pending');
+      if (open.length) {
+        open.forEach(tr => tr.classList.add('needs-decision'));
+        open[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('Please approve or decline every highlighted row.');
+        return;
+      }
+      save('verified'); toast('Verification saved. Only approved rows count towards the score.');
+    }
+  });
+
+  form.addEventListener('keydown', e => {
+    if (e.target.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) e.preventDefault();
+  });
+  form.addEventListener('wheel', e => {
+    if (e.target.type === 'number') e.target.blur();
+  }, { passive: true });
+
+  form.addEventListener('input', e => {
+    const el = e.target;
+    if (el.id === 'dob') calcAge();
+
+    if (role === 'staff' && el.classList.contains('staff-field')) {
+      const tr = el.closest('tr[data-row]');
+      if (tr) $$('input[type=radio]', tr).forEach(r => r.checked = false);
+    }
+    if (el.type === 'radio' && role !== 'hod') { el.checked = false; return; }
+
+    applyState(); save('draft');
+  });
+  form.addEventListener('change', e => { applyState(); save('draft'); });
+  form.addEventListener('submit', e => e.preventDefault());
+
+  /* ---------- init ---------- */
+  bindCalendar($('#doj'), { minYear: 1970, maxYear: maxDateObj.getFullYear(), defaultYear: maxDateObj.getFullYear() });
+  bindCalendar($('#dob'), { minYear: 1945, maxYear: maxDateObj.getFullYear(), defaultYear: maxDateObj.getFullYear() - 30, onSelect: calcAge });
+  $$('.svc-row .date-picker').forEach(el => {
+    bindCalendar(el, { minYear: 1970, maxYear: maxDateObj.getFullYear(), defaultYear: maxDateObj.getFullYear() });
+  });
+  bindDropdown($('#designation'));
+  bindDropdown($('#department'));
+
+  load(); go(1);
+})();
+</script>
+</body>
+</html>

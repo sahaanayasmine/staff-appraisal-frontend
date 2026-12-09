@@ -310,6 +310,22 @@ input:focus {
       .join('-'))
     .join(' ');
 
+  function bindLiveTitleCase(inputEl) {
+    inputEl.addEventListener('input', () => {
+      const start = inputEl.selectionStart;
+      const end = inputEl.selectionEnd;
+      const formatted = inputEl.value
+        .replace(/\b([a-zA-Z])([a-zA-Z]*)/g, (_, first, rest) => first.toUpperCase() + rest.toLowerCase());
+      if (inputEl.value !== formatted) {
+        inputEl.value = formatted;
+        inputEl.setSelectionRange(start, end);
+      }
+    });
+    inputEl.addEventListener('blur', () => {
+      inputEl.value = toTitleCase(inputEl.value);
+    });
+  }
+
   const setMsg = (text, type = 'error') => {
     el.msg.textContent = text;
     el.msg.className = 'msg' + (text ? ' ' + type : '');
@@ -352,9 +368,7 @@ input:focus {
     setMsg('');
   };
 
-  el.fullName.addEventListener('blur', () => {
-    el.fullName.value = toTitleCase(el.fullName.value);
-  });
+  bindLiveTitleCase(el.fullName);
 
   el.toggle.addEventListener('click', () => {
     const show = el.pass.type === 'password';
