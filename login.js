@@ -8,7 +8,7 @@ const routes = {
   Admin: 'dashboard.html',
   Staff: '/details',
 };
-const API_BASE = 'https://staff-appraisal-backend.onrender.com';
+const API_BASE = 'https://staff-appraisal-frontend.onrender.com';
 let role = '';
 
 const go = (view) => { card.dataset.view = view; };
