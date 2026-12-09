@@ -8,7 +8,8 @@ const routes = {
   Admin: 'dashboard.html',
   Staff: '/details',
 };
-const API_BASE = 'https://staff-appraisal-frontend.onrender.com';
+const API_BASE = 'https://staff-appraisal-backend.onrender.com';
+const FRONTEND_BASE = 'https://staff-appraisal-frontend.onrender.com';
 let role = '';
 
 const go = (view) => { card.dataset.view = view; };
@@ -90,7 +91,12 @@ loginForm.addEventListener('submit', async (e) => {
       return;
     }
 
-    location.href = target.startsWith('http') ? target : `${API_BASE}${target}`;
+    if (target.startsWith('http')) {
+      location.href = target;
+    } else {
+      const normalized = target.startsWith('/') ? target : `/${target}`;
+      location.href = `${FRONTEND_BASE}${normalized}`;
+    }
   } catch {
     showMsg(msg, 'Could not reach the backend server.', true);
   }
