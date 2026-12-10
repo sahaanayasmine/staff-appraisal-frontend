@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Performance Appraisal – Section C – My Career Development Activities</title>
+  <link rel="stylesheet" href="secC.css" />
+</head>
+<body data-role="staff">
+<div class="card">
+
+  <header class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+    <h1>Performance Appraisal Form</h1>
+    <p class="sub">Arunachala College of Engineering for Women</p>
+  </header>
+
+
+  <main class="main">
+    <form id="form" novalidate autocomplete="off">
+
+      <section id="pageC">
+        <h2 class="page-title">My Career Development Activities</h2>
+        <p class="page-sub">All fields are required. Enter 0 or N/A where not applicable. Totals and marks are calculated automatically.</p>
+
+        <!-- C.1 -->
+        <h3 class="sec"> 1. Memberships in Professional Societies at National/International Levels <span class="marks-tag">– 5 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table data-sec="c1">
+            <thead><tr><th>S. No.</th><th class="left">Memberships</th><th>No.</th><th>Marks</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr class="calc-row" data-mult="2">
+                <td class="sl">1</td><td class="crit">National Level</td>
+                <td><input class="qty" type="number" name="c1_national" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">2</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="calc-row" data-mult="5">
+                <td class="sl">2</td><td class="crit">International Level</td>
+                <td><input class="qty" type="number" name="c1_international" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="total-row"><td colspan="4" class="score-label">Total</td><td class="score sectot">0</td></tr>
+              <tr class="total-row"><td colspan="4" class="score-label">Marks Scored =</td><td class="score secscore">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* Min. membership National Societies - 2 / International Society - 1.<br>* Total ≥ 4: Marks scored = 5; Total = 2: Marks scored = 3; else = 0.</p>
+
+        <!-- C.2 -->
+        <h3 class="sec"> 2. Resource Persons or Participants in STTPs/FDPs <span class="marks-tag">– 15 Marks</span></h3>
+
+        <h3 class="sec"> 3. Resource Person in STTPs/FDPs <span class="marks-tag">– 5 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table data-sec="c21">
+            <thead><tr><th>Resource person</th><th class="left">Name of Event &amp; Organized by</th><th>Marks</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr class="calc-row" data-mult="5" data-mode="text">
+                <td class="label">STTP/FDP</td>
+                <td><input class="qty" type="text" name="c21_1" required placeholder="Event &amp; organizer, or N/A" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="calc-row" data-mult="5" data-mode="text">
+                <td class="label">STTP/FDP</td>
+                <td><input class="qty" type="text" name="c21_2" required placeholder="Event &amp; organizer, or N/A" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="total-row"><td colspan="3" class="score-label">Total</td><td class="score sectot">0</td></tr>
+              <tr class="total-row"><td colspan="3" class="score-label">Marks Scored =</td><td class="score secscore">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* Only in sponsored programs.<br>* Total ≥ 5: Marks scored = 5; else = 0.</p>
+
+        <h3 class="sec"> 4. Participation in STTPs/FDPs <span class="marks-tag">– 10 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table data-sec="c22">
+            <thead><tr><th>No. of Days</th><th>No. of Programs</th><th>Marks</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr class="calc-row" data-mult="3">
+                <td class="label">2 to 5 days</td>
+                <td><input class="qty" type="number" name="c22_short" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">3</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="calc-row" data-mult="5">
+                <td class="label">&gt; 5 days</td>
+                <td><input class="qty" type="number" name="c22_long" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="total-row"><td colspan="3" class="score-label">Total</td><td class="score sectot">0</td></tr>
+              <tr class="total-row"><td colspan="3" class="score-label">Marks Scored =</td><td class="score secscore">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* Participation in external, sponsored programs only will be considered.<br>* Total ≥ 10: Marks scored = 10; 6 ≤ Total &lt; 10: Marks scored = 8; 3 ≤ Total ≤ 5: Marks scored = 5; else = 0.</p>
+
+        <!-- C.3 -->
+        <h3 class="sec">5. Faculty Certification of MOOCs through SWAYAM, etc. <span class="marks-tag">– 10 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table data-sec="c3">
+            <thead><tr><th>S. No.</th><th class="left">Course Provider</th><th>No. of Courses</th><th>No. of Hours</th><th>Marks Per Course</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr class="calc-row" data-mult="5">
+                <td class="sl">1</td>
+                <td><input type="text" name="c3_1_provider" required placeholder="Provider or N/A" /></td>
+                <td><input class="qty" type="number" name="c3_1_courses" min="0" step="1" required placeholder="0" /></td>
+                <td><input type="number" name="c3_1_hours" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="calc-row" data-mult="5">
+                <td class="sl">2</td>
+                <td><input type="text" name="c3_2_provider" required placeholder="Provider or N/A" /></td>
+                <td><input class="qty" type="number" name="c3_2_courses" min="0" step="1" required placeholder="0" /></td>
+                <td><input type="number" name="c3_2_hours" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="total-row"><td colspan="5" class="score-label">Total</td><td class="score sectot">0</td></tr>
+              <tr class="total-row"><td colspan="5" class="score-label">Marks Scored =</td><td class="score secscore">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* SWAYAM/SWAYAM PLUS/NPTEL, Google certified, Adobe, Nvidia, etc.<br>* Total ≥ 10: Marks scored = 10; 5 ≤ Total &lt; 10: Marks scored = 6; else = 0.</p>
+
+        <!-- C.4 -->
+        <h3 class="sec">6. FDP/STTP Organized with Sponsorship <span class="marks-tag">– 10 Marks</span></h3>
+        <div class="tbl-wrap">
+          <table data-sec="c4">
+            <thead><tr><th>S. No.</th><th class="left">Name of the Sponsor</th><th>No. of FDP/STTP</th><th>Marks</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr class="calc-row" data-mult="5">
+                <td class="sl">1</td>
+                <td><input type="text" name="c4_1_sponsor" required placeholder="Sponsor or N/A" /></td>
+                <td><input class="qty" type="number" name="c4_1_count" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="calc-row" data-mult="5">
+                <td class="sl">2</td>
+                <td><input type="text" name="c4_2_sponsor" required placeholder="Sponsor or N/A" /></td>
+                <td><input class="qty" type="number" name="c4_2_count" min="0" step="1" required placeholder="0" /></td>
+                <td class="num">5</td><td class="calc rowtot">0</td>
+              </tr>
+              <tr class="total-row"><td colspan="4" class="score-label">Total</td><td class="score sectot">0</td></tr>
+              <tr class="total-row"><td colspan="4" class="score-label">Marks Scored =</td><td class="score secscore">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">* The minimum duration of FDP/STTP is 5 days.<br>* Total ≥ 10: Marks scored = 10; 5 ≤ Total &lt; 10: Marks scored = 6; else = 0.</p>
+
+        <div class="grand"><span>Total – Section C</span><span><span id="score_total">0</span> / 40</span></div>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn ghost" id="backBtn">Back</button>
+        <button type="button" class="btn primary" id="nextBtn">Next</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const form = $('#form');
+  const KEY = 'appraisal-secC-v1';
+  const API_BASE = 'https://staff-appraisal-backend.onrender.com';
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ---------- persistence (local + backend) ---------- */
+  function collectFormData() {
+    const data = {};
+    $$('input,select', form).forEach(el => { if (el.name) data[el.name] = el.value; });
+    return data;
+  }
+
+  function applyFormData(data) {
+    if (!data || typeof data !== 'object') return;
+    $$('input,select', form).forEach(el => {
+      if (el.name && el.name in data) el.value = data[el.name];
+    });
+  }
+
+  function saveLocal(data) {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function loadLocal() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
+  }
+
+  /* ---------- marks rules (from the form's footnotes) ---------- */
+  const RULES = {
+    c1:  t => t >= 4 ? 5 : (t === 2 ? 3 : 0),
+    c21: t => t >= 5 ? 5 : 0,
+    c22: t => t >= 10 ? 10 : (t >= 6 ? 8 : (t >= 3 ? 5 : 0)),
+    c3:  t => t >= 10 ? 10 : (t >= 5 ? 6 : 0),
+    c4:  t => t >= 10 ? 10 : (t >= 5 ? 6 : 0)
+  };
+
+  function recalc() {
+    let grand = 0;
+    const scores = { c1: 0, c21: 0, c22: 0, c3: 0, c4: 0, total: 0 };
+
+    $$('table[data-sec]').forEach(tbl => {
+      const secKey = tbl.dataset.sec;
+      let total = 0;
+      $$('.calc-row', tbl).forEach(tr => {
+        const mult = +tr.dataset.mult;
+        const v = $('.qty', tr).value.trim();
+        let rowTotal;
+        if (tr.dataset.mode === 'text') rowTotal = (v && !/^(0+|n\s*[\/.]?\s*a\.?)$/i.test(v)) ? mult : 0;
+        else rowTotal = (parseInt(v, 10) || 0) * mult;
+        $('.rowtot', tr).textContent = rowTotal;
+        total += rowTotal;
+      });
+      const score = RULES[secKey](total);
+      $('.sectot', tbl).textContent = total;
+      $('.secscore', tbl).textContent = score;
+      scores[secKey] = score;
+      grand += score;
+    });
+
+    scores.total = grand;
+    $('#score_total').textContent = grand;
+    return scores;
+  }
+
+  async function saveToBackend(status = 'draft') {
+    const form_data = collectFormData();
+    const scores = recalc();
+    saveLocal(form_data);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/appraisal/sec-c`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ form_data, scores, status })
+      });
+      if (!res.ok) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function loadFromBackend() {
+    applyFormData(loadLocal());
+    recalc();
+
+    try {
+      const res = await fetch(`${API_BASE}/api/appraisal/sec-c`, {
+        method: 'GET',
+        credentials: 'include'
+      });
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (payload && payload.form_data && Object.keys(payload.form_data).length > 0) {
+        applyFormData(payload.form_data);
+        saveLocal(payload.form_data);
+        recalc();
+      }
+    } catch (e) {}
+  }
+
+  function validateSection(sec) {
+    for (const el of $$('input,select', sec)) {
+      if (el.disabled) continue;
+      if (!el.checkValidity()) { el.reportValidity(); return false; }
+    }
+    return true;
+  }
+
+  let syncTimer = null;
+  function scheduleDraftSave() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { saveToBackend('draft'); }, 450);
+  }
+
+  /* ---------- navigation continuing from secB ---------- */
+  $('#backBtn').addEventListener('click', async () => {
+    await saveToBackend('draft');
+    window.location.href = 'secB.html';
+  });
+
+  $('#nextBtn').addEventListener('click', async () => {
+    if (!validateSection($('#pageC'))) return;
+    const saved = await saveToBackend('submitted');
+    toast(saved
+      ? 'Section C saved & submitted. Waiting for HoD verification.'
+      : 'Saved locally. Could not sync with server—please check your login session.');
+  });
+
+  form.addEventListener('input', () => {
+    recalc();
+    saveLocal(collectFormData());
+    scheduleDraftSave();
+  });
+
+  loadFromBackend();
+})();
+</script>
+</body>
+</html>
