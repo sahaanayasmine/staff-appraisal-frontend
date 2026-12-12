@@ -203,49 +203,33 @@
   const form = $('#form');
   const KEY = 'appraisal-secD-v1';
 
-  const API_BASE = (() => {
-    const h = window.location.hostname;
-    if (!h || h === 'localhost' || h === '127.0.0.1') return 'http://127.0.0.1:5000';
-    if (h.includes('staff-appraisal-frontend')) {
-      return `${window.location.protocol}//${h.replace('staff-appraisal-frontend', 'staff-appraisal-backend')}`;
-    }
-    return '';
-  })();
-
   function toast(msg) {
     const t = $('#toast');
     t.textContent = msg; t.classList.add('show');
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800);
   }
 
-  /* ---------- persistence (localStorage + backend API) ---------- */
-  function collectFormData() {
+  /* ---------- persistence ---------- */
+  function save() {
     const data = {};
     $$('input', form).forEach(el => { if (el.name) data[el.name] = el.value; });
-    return data;
-  }
-
-  function applyFormData(data) {
-    if (!data || typeof data !== 'object') return;
-    $$('input', form).forEach(el => {
-      if (el.name && el.name in data) el.value = data[el.name];
-    });
-  }
-
-  function saveLocal() {
-    const data = collectFormData();
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
-    return data;
   }
-
-  function loadLocal() {
+  function load() {
     let data = {};
     try { data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-    applyFormData(data);
+    $$('input', form).forEach(el => { if (el.name && el.name in data) el.value = data[el.name]; });
   }
 
   /* ---------- marks rules (from the form's footnotes) ---------- */
   const num = el => parseFloat(el.value) || 0;
+  const isNA = v => /^(0+|n\s*[\/.]?\s*a\.?)$/i.test((v || '').trim());
+  // the main text field of each table: N/A here greys out the row (for D.5, both rows of the grant)
+  const MAIN = {
+    d3: 'input[name$="_by"]',
+    d4: 'input[name$="_by"]',
+    d5: 'input[name$="_grant"]'
+  };
   const amountMarks = a => a >= 15 ? 15 : a >= 12 ? 12 : a >= 9 ? 9 : a >= 6 ? 6 : a >= 3 ? 3 : a >= 1 ? 1 : 0;
 
   const ROW = {
@@ -270,74 +254,27 @@
 
   function recalc() {
     let grand = 0;
-    const scores = { d1: 0, d2: 0, d3: 0, d4: 0, d5: 0, total: 0 };
     $$('table[data-sec]').forEach(tbl => {
       let total = 0;
       $$('.calc-row', tbl).forEach(tr => {
-        const m = ROW[tr.dataset.kind](tr);
+        let m = ROW[tr.dataset.kind](tr);
+        // main field N/A: grey out the row, disable its other fields and give it no marks
+        const mainSel = MAIN[tbl.dataset.sec];
+        let mainEl = null;
+        if (mainSel) mainEl = $(mainSel, tr) || (tr.previousElementSibling ? $(mainSel, tr.previousElementSibling) : null);
+        const na = !!mainEl && isNA(mainEl.value);
+        tr.classList.toggle('is-na', na);
+        $$('input,select', tr).forEach(el => { if (el !== mainEl) el.disabled = na; });
+        if (na) m = 0;
         $('.rowtot', tr).textContent = m;
         total += m;
       });
-      const sec = tbl.dataset.sec;
-      const score = RULES[sec](total);
+      const score = RULES[tbl.dataset.sec](total);
       $('.sectot', tbl).textContent = total;
       $('.secscore', tbl).textContent = score;
-      scores[sec] = score;
       grand += score;
     });
-    scores.total = grand;
     $('#score_total').textContent = grand;
-    return scores;
-  }
-
-  async function saveToBackend(status = 'draft', { silent = false } = {}) {
-    const form_data = saveLocal();
-    const scores = recalc();
-    try {
-      const res = await fetch(`${API_BASE}/api/appraisal/sec-d`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ form_data, scores, status }),
-      });
-      if (res.status === 401) {
-        if (!silent) toast('Please log in first to save to server (saved locally).');
-        return false;
-      }
-      if (!res.ok) {
-        if (!silent) toast('Could not save Section D to server.');
-        return false;
-      }
-      return true;
-    } catch (e) {
-      if (!silent) toast('Network error while saving Section D.');
-      return false;
-    }
-  }
-
-  let saveTimer = null;
-  function scheduleDraftSave() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => { saveToBackend('draft', { silent: true }); }, 600);
-  }
-
-  async function loadFromBackend() {
-    loadLocal();
-    recalc();
-    try {
-      const res = await fetch(`${API_BASE}/api/appraisal/sec-d`, {
-        credentials: 'include',
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data && data.form_data && Object.keys(data.form_data).length > 0) {
-        applyFormData(data.form_data);
-        try { localStorage.setItem(KEY, JSON.stringify(data.form_data)); } catch (e) {}
-        recalc();
-      }
-    } catch (e) {
-      // Keep local data if offline
-    }
   }
 
   function validateSection(sec) {
@@ -369,35 +306,18 @@
     return null;
   }
 
-  $('#backBtn').addEventListener('click', async () => {
-    await saveToBackend('draft', { silent: true });
-    window.location.href = 'secC.html';
-  });
-
-  $('#nextBtn').addEventListener('click', async () => {
+  $('#backBtn').addEventListener('click', () => { save(); window.location.href = 'secC.html'; });
+  $('#nextBtn').addEventListener('click', () => {
     if (!validateSection($('#pageD'))) return;
     const dup = findDuplicate();
-    if (dup) {
-      dup.focus();
-      toast('The same entry appears in more than one of D.3, D.4 and D.5. Please remove the duplicate.');
-      return;
-    }
-    const saved = await saveToBackend('submitted', { silent: false });
-    if (saved) {
-      toast('Submitted. Waiting for HoD verification.');
-    } else {
-      toast('Saved locally. Waiting for HoD verification.');
-    }
+    if (dup) { dup.focus(); toast('The same entry appears in more than one of D.3, D.4 and D.5. Please remove the duplicate.'); return; }
+    save(); toast('Submitted. Waiting for HoD verification.');
   });
 
-  form.addEventListener('input', () => {
-    recalc();
-    saveLocal();
-    scheduleDraftSave();
-  });
+  form.addEventListener('input', () => { recalc(); save(); });
   form.addEventListener('submit', e => e.preventDefault());
 
-  loadFromBackend();
+  load(); recalc();
 })();
 </script>
 </body>

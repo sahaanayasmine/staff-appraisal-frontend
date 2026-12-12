@@ -300,6 +300,16 @@
 
   // a text answer counts only if it is not empty, "0" or "N/A"
   const filled = v => !!v && !/^(0+|n\s*[\/.]?\s*a\.?)$/i.test(v.trim());
+  const isNA = v => /^(0+|n\s*[\/.]?\s*a\.?)$/i.test((v || '').trim());
+
+  // the main text field of each table: N/A here greys out the whole row
+  const MAIN = {
+    c21: '.qty',
+    c3:  'input[name$="_provider"]',
+    c4:  'input[name$="_sponsor"]',
+    c5:  '.ev-name',
+    c6:  '.in-detail'
+  };
 
   function recalc() {
     let grand = 0;
@@ -328,6 +338,13 @@
           if (mode === 'text') rowTotal = filled(v) ? mult : 0;
           else rowTotal = (parseInt(v, 10) || 0) * mult;
         }
+        // main field N/A: grey out the row, disable its other fields and give it no marks
+        const mainSel = MAIN[secKey];
+        const mainEl = mainSel ? $(mainSel, tr) : null;
+        const na = !!mainEl && isNA(mainEl.value);
+        tr.classList.toggle('is-na', na);
+        $$('input,select', tr).forEach(el => { if (el !== mainEl) el.disabled = na; });
+        if (na) { rowTotal = 0; const rm = $('.rowmarks', tr); if (rm) rm.textContent = 0; }
         $('.rowtot', tr).textContent = rowTotal;
         total += rowTotal;
       });

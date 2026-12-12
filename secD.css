@@ -202,10 +202,11 @@ input[type="text"], input[type="number"], input[type="date"], select {
 td input[type="text"], td input[type="number"], td input[type="date"] { padding: .5rem .65rem; min-width: 110px; }
 input::placeholder { color: #A1A1AA; }
 input:hover, select:hover { border-color: #D4D4D8; }
-input:focus, select:focus { outline: none; border: 0; box-shadow: none; background: transparent; }
-input:disabled, select:disabled { background: var(--tint); color: var(--muted); cursor: not-allowed; }
-input[readonly] { background: var(--tint); color: var(--primary-alt); }
+input:focus, select:focus, input:focus-visible, select:focus-visible { outline: none; border: 0; box-shadow: none; background: transparent; }
+input:disabled, select:disabled { background: transparent; color: var(--muted); cursor: not-allowed; }
+input[readonly] { background: transparent; color: var(--primary-alt); }
 input:user-invalid, select:user-invalid { border: 0; box-shadow: none; background: transparent; }
+input:-webkit-autofill, select:-webkit-autofill { box-shadow: 0 0 0 1000px transparent inset; transition: background-color 600000s 0s; }
 .other-wrap { margin-top: .5rem; }
 
 /* ---------- Minimal Calendar Popover ---------- */
@@ -622,3 +623,7 @@ td input[type="text"] { min-width: 150px; }
 /* split rows (rowspan) in D.1 and D.5: left border for the cell that starts the continuation row */
 table[data-sec="d1"] tr > td.crit:first-child,
 table[data-sec="d5"] tr > td.label:first-child { border-left: 1px solid var(--border); }
+
+/* ---------- rows greyed out when the main field is N/A ---------- */
+tr.calc-row.is-na td { background: var(--tint); color: var(--muted); }
+tr.calc-row.is-na input, tr.calc-row.is-na select { background: transparent; color: var(--muted); }
