@@ -402,12 +402,14 @@
   });
 
   $('#nextBtn').addEventListener('click', async () => {
-    if (!validateSection($('#pageC'))) return;
-    const saved = await saveToBackend('submitted');
-    toast(saved
-      ? 'Section C saved & submitted. Waiting for HoD verification.'
-      : 'Saved locally. Could not sync with server—please check your login session.');
-  });
+  if (!validateSection($('#pageC'))) return;
+  const saved = await saveToBackend('submitted');
+  if (saved) {
+    window.location.href = 'secD.html';
+  } else {
+    toast('Saved locally. Could not sync with server—please check your login session.');
+  }
+});
 
   form.addEventListener('input', () => {
     recalc();

@@ -422,14 +422,16 @@
     window.location.href = 'details.html#2';
   });
 
-  $('#nextBtn').addEventListener('click', () => {
-    if (!validateSection($('#pageB'))) return;
-    save(role === 'staff' ? 'submitted' : 'verified');
-    toast(role === 'staff' ? 'Section B saved. Moving to next section…' : 'Section B marks saved.');
-    setTimeout(() => {
-      window.location.href = 'secC.html';
-    }, 350);
-  });
+  $('#nextBtn').addEventListener('click', async () => {
+  if (!validateSection($('#pageB'))) return;
+  const status = role === 'staff' ? 'submitted' : 'verified';
+  toast(role === 'staff' ? 'Section B saved. Moving to next section…' : 'Section B marks saved.');
+  await Promise.race([
+    save(status),
+    new Promise(resolve => setTimeout(resolve, 1500))
+  ]);
+  window.location.href = 'secC.html';
+});
 
   $('#subInc').addEventListener('click', () => { setRows($$('.sub-row').length + 1); applyState(); save('draft'); });
   $('#subDec').addEventListener('click', () => { setRows($$('.sub-row').length - 1); applyState(); save('draft'); });
