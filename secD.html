@@ -307,12 +307,18 @@
   }
 
   $('#backBtn').addEventListener('click', () => { save(); window.location.href = 'secC.html'; });
+  const STAFF_ID = new URLSearchParams(window.location.search).get('staff_id');
+const nextUrl = STAFF_ID
+  ? `secE.html?staff_id=${encodeURIComponent(STAFF_ID)}`
+  : 'secE.html';
   $('#nextBtn').addEventListener('click', () => {
-    if (!validateSection($('#pageD'))) return;
-    const dup = findDuplicate();
-    if (dup) { dup.focus(); toast('The same entry appears in more than one of D.3, D.4 and D.5. Please remove the duplicate.'); return; }
-    save(); toast('Submitted. Waiting for HoD verification.');
-  });
+  if (!validateSection($('#pageD'))) return;
+  const dup = findDuplicate();
+  if (dup) { dup.focus(); toast('The same entry appears in more than one of D.3, D.4 and D.5. Please remove the duplicate.'); return; }
+  save();
+  toast('Submitted. Waiting for HoD verification.');
+  setTimeout(() => { window.location.href = nextUrl; }, 450);
+});
 
   form.addEventListener('input', () => { recalc(); save(); });
   form.addEventListener('submit', e => e.preventDefault());
